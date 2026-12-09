@@ -480,10 +480,12 @@ li.active a{
     display:flex;
     gap:24px;
     width:100%;
+    min-width:0;
     align-items:flex-start;
 }
 .invite-content{
     flex:1.1;
+    min-width:0;
     background:#fff;
     padding:26px;
     border-radius:20px;
@@ -501,11 +503,15 @@ li.active a{
     background:#f1ead9;
     border-radius:14px;
     padding:12px;
+    min-width:0;
+    overflow:hidden;
 }
 .invite-link{
     display:flex;
     align-items:center;
     gap:10px;
+    min-width:0;
+    width:100%;
 }
 .invite-url{
     display:flex;
@@ -521,6 +527,8 @@ li.active a{
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap;
+    flex:1;
+    min-width:0;
 }
 .invite-link button{
     background:#C2410C;
@@ -531,6 +539,7 @@ li.active a{
     font-weight:700;
     cursor:pointer;
     flex-shrink:0;
+    white-space:nowrap;
 }
 .whatsapp-btn{
     width:100%;
@@ -555,6 +564,11 @@ li.active a{
     border:1px solid #eee;
     border-radius:16px;
     padding:16px;
+    min-width:0;
+}
+.setting-text{
+    flex:1;
+    min-width:0;
 }
 .setting-text h3{
     font-size:16px;
@@ -613,6 +627,7 @@ li.active a{
 }
 .trip-preview-card{
     flex:0.9;
+    min-width:0;
     background:#fff;
     border:1px solid #eee;
     border-radius:20px;
@@ -1841,22 +1856,26 @@ li.active a{
     }
     .invite-content{
         padding:18px;
+        width:100%;
     }
     .invite-link{
         flex-direction:column;
         align-items:stretch;
         gap:10px;
     }
-    .invite-link button{
+    .invite-url{
         width:100%;
-        padding:13px;
     }
     .invite-url span{
         font-size:14px;
     }
+    .invite-link button{
+        width:100%;
+        padding:13px;
+    }
     .invite-setting{
-        flex-direction:column;
-        align-items:flex-start;
+        flex-direction:row;
+        align-items:center;
         gap:12px;
         padding:14px;
     }
@@ -1864,7 +1883,12 @@ li.active a{
         flex-direction:row;
     }
     .trip-preview-card{
-        display:none;
+        display:block;
+        width:100%;
+        padding:18px;
+    }
+    .cover-preview{
+        height:140px;
     }
     .budget-page-layout{
         flex-direction:column;

@@ -51,6 +51,7 @@ li.active a{
     display:flex;
     flex-direction:column;
     min-width:0;
+    width:100%;
 }
 .top-nav{
     border:1px solid #E6DFD0;
@@ -122,6 +123,7 @@ li.active a{
     padding:28px;
     background:#f8fafc;
     overflow-y:auto;
+    width:100%;
 }
 .trips-head{
     width:100%;
@@ -433,6 +435,7 @@ li.active a{
     padding:28px;
     background:#f8fafc;
     overflow-y:auto;
+    width:100%;
 }
 .page-heading h1{
     font-size:34px;
@@ -965,29 +968,39 @@ li.active a{
     margin-top:22px;
     align-items:flex-start;
     width:100%;
+    max-width:none;
 }
 .profile-left{
     flex:1;
     display:flex;
     flex-direction:column;
     gap:16px;
+    width:100%;
+    min-width:0;
+    max-width:none;
 }
 .profile-right{
     flex:1.1;
     display:flex;
     flex-direction:column;
     gap:8px;
+    width:100%;
+    min-width:0;
+    max-width:none;
 }
 .profile-card{
     background:#fff;
     border:1px solid #eee;
     border-radius:20px;
     padding:24px;
+    width:100%;
+    max-width:none;
 }
 .profile-top{
     display:flex;
     gap:16px;
     align-items:center;
+    width:100%;
 }
 .profile-avatar{
     width:72px;
@@ -1026,6 +1039,7 @@ li.active a{
     justify-content:space-between;
     margin-top:22px;
     gap:12px;
+    width:100%;
 }
 .profile-stats strong{
     font-size:24px;
@@ -1040,12 +1054,15 @@ li.active a{
     letter-spacing:1px;
     color:#6b7280;
     margin:14px 0 0;
+    width:100%;
 }
 .menu-card{
     background:#fff;
     border:1px solid #eee;
     border-radius:20px;
     overflow:hidden;
+    width:100%;
+    max-width:none;
 }
 .menu-row{
     width:100%;
@@ -1074,6 +1091,7 @@ li.active a{
     font-size:15px;
     color:#14282B;
     cursor:pointer;
+    width:100%;
 }
 .toggle-row:last-child{
     border-bottom:none;
@@ -1085,6 +1103,7 @@ li.active a{
     padding:28px;
     background:#f8fafc;
     overflow-y:auto;
+    width:100%;
 }
 .join-trip-layout{
     display:flex;
@@ -1255,6 +1274,11 @@ li.active a{
     padding:28px 32px;
     background:#f8fafc;
     overflow-y:auto;
+    width:100%;
+    max-width:none;
+}
+.dash-greet{
+    width:100%;
 }
 .dash-greet h1{
     font-size:34px;
@@ -1272,11 +1296,15 @@ li.active a{
     grid-template-columns:1.15fr 1fr 1fr;
     gap:24px;
     align-items:start;
+    width:100%;
+    max-width:none;
 }
 .dash-col{
     display:flex;
     flex-direction:column;
     gap:16px;
+    width:100%;
+    min-width:0;
 }
 .dash-label{
     font-size:13px;
@@ -1291,6 +1319,7 @@ li.active a{
     border-radius:20px;
     padding:22px;
     cursor:pointer;
+    width:100%;
 }
 .featured-trip .trip-pill{
     background:#fff;
@@ -1312,6 +1341,7 @@ li.active a{
     align-items:flex-end;
     gap:16px;
     margin-top:22px;
+    width:100%;
 }
 .days-big{
     font-size:44px;
@@ -1346,17 +1376,20 @@ li.active a{
     border:1px solid #eee;
     border-radius:20px;
     padding:20px;
+    width:100%;
 }
 .activity-list{
     display:flex;
     flex-direction:column;
     gap:18px;
     margin-top:16px;
+    width:100%;
 }
 .activity-row{
     display:flex;
     gap:12px;
     align-items:flex-start;
+    width:100%;
 }
 .activity-avatar{
     width:38px;
@@ -1384,6 +1417,7 @@ li.active a{
     display:flex;
     flex-direction:column;
     gap:14px;
+    width:100%;
 }
 .attention-row{
     background:#fff;
@@ -1395,6 +1429,7 @@ li.active a{
     align-items:center;
     text-decoration:none;
     color:#14282B;
+    width:100%;
 }
 .attention-icon{
     width:44px;
@@ -1428,6 +1463,7 @@ li.active a{
     display:flex;
     justify-content:space-between;
     align-items:center;
+    width:100%;
 }
 .see-all{
     color:#C2410C;
@@ -1439,6 +1475,7 @@ li.active a{
     display:flex;
     flex-direction:column;
     gap:14px;
+    width:100%;
 }
 .mini-trip{
     background:#fff;
@@ -1448,11 +1485,13 @@ li.active a{
     text-decoration:none;
     color:#14282B;
     display:block;
+    width:100%;
 }
 .mini-top{
     display:flex;
     justify-content:space-between;
     align-items:center;
+    width:100%;
 }
 .mini-pill{
     font-size:12px;
@@ -1506,6 +1545,8 @@ li.active a{
     .main{
         padding-bottom:76px;
         min-width:0;
+        width:100%;
+        max-width:100%;
     }
     .sidenav{
         position:fixed;
@@ -1576,6 +1617,7 @@ li.active a{
         border-left:0;
         border-right:0;
         border-top:0;
+        width:100%;
     }
     .top-nav::before{
         content:"Tripboard";
@@ -1633,6 +1675,11 @@ li.active a{
         padding:16px 16px 24px;
         overflow-y:visible;
         background:#f8fafc;
+        width:100%;
+        max-width:100%;
+    }
+    .dash-greet{
+        width:100%;
     }
     .dash-greet h1{
         font-size:28px;
@@ -1646,14 +1693,20 @@ li.active a{
         display:flex;
         flex-direction:column;
         gap:16px;
+        width:100%;
+        max-width:100%;
     }
     .dash-col{
         display:flex;
         flex-direction:column;
         gap:16px;
+        width:100%;
+        max-width:100%;
     }
     .featured-trip{
         padding:20px;
+        width:100%;
+        max-width:100%;
     }
     .featured-trip h2{
         font-size:26px;
@@ -1670,12 +1723,16 @@ li.active a{
     }
     .dash-card{
         padding:18px;
+        width:100%;
+        max-width:100%;
     }
     .attention-row{
         padding:14px;
+        width:100%;
     }
     .mini-trip{
         padding:16px;
+        width:100%;
     }
     .mini-trip h3{
         font-size:18px;
@@ -1762,6 +1819,9 @@ li.active a{
     }
     .preview-card{
         display:none;
+    }
+    .page-heading{
+        width:100%;
     }
     .page-heading h1{
         font-size:28px;
@@ -1867,20 +1927,30 @@ li.active a{
     .profile-layout{
         display:flex;
         flex-direction:column;
-        gap:0;
+        gap:16px;
         margin-top:0;
+        width:100%;
+        max-width:100%;
+        flex:none;
     }
     .profile-left,
     .profile-right{
         display:flex;
         flex-direction:column;
-        gap:0;
+        gap:16px;
+        width:100%;
+        max-width:100%;
+        flex:none;
     }
     .profile-card{
         padding:20px;
+        width:100%;
+        max-width:100%;
+        flex:none;
     }
     .profile-top{
         gap:14px;
+        width:100%;
     }
     .profile-avatar{
         width:64px;
@@ -1894,6 +1964,7 @@ li.active a{
         margin-top:20px;
         justify-content:space-between;
         gap:8px;
+        width:100%;
     }
     .profile-stats strong{
         font-size:22px;
@@ -1906,15 +1977,20 @@ li.active a{
         margin:24px 0 10px;
         padding:0 4px;
         text-transform:uppercase;
+        width:100%;
     }
     .menu-card{
         border-radius:20px;
+        width:100%;
+        max-width:100%;
+        flex:none;
     }
     .menu-row,
     .toggle-row{
         padding:16px;
         font-size:15px;
         gap:12px;
+        width:100%;
     }
     .menu-row span:last-child{
         color:#6b7280;
@@ -1957,5 +2033,13 @@ li.active a{
     }
     .sidenav ol li a{
         font-size:10px;
+    }
+    .profile-layout,
+    .profile-left,
+    .profile-right,
+    .profile-card,
+    .menu-card{
+        width:100%;
+        max-width:100%;
     }
 }

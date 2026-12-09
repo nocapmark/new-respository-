@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tripboard notifications</title>
-  <link rel="stylesheet" href="css/Tripboard.css">
+  <link rel="stylesheet" href="../css/Tripboard.css">
   <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
 </head>
-<body>
+<body class="page-create">
   <div class="layout">
     <div class="sidenav">
       <h1 class="head">Tripboard</h1>
       <ol>
         <li><a href="dashboard.html"><span><i class="fa-solid fa-house-chimney"></i></span>Home</a></li>
-        <li class="active"><li><a href="trip.html"><span><i class="fa-solid fa-location-dot"></i></span>Trips</a></li>
+        <li><a href="trip.html"><span><i class="fa-solid fa-location-dot"></i></span>Trips</a></li>
         <li><a href="Alert.html"><span><i class="fa-regular fa-bell"></i></span>Alert</a></li>
         <li><a href="Profile.html"><span><i class="fa-solid fa-user"></i></span>Profile</a></li>
       </ol>
@@ -53,7 +53,7 @@
         </div>
 
         <div class="create-wrap">
-          <form id="tripForm" class="create-form">
+          <form id="tripForm" class="create-form" novalidate>
             <div class="form-field">
               <label for="tripName">Trip name</label>
               <div class="input-wrap">
@@ -87,6 +87,9 @@
               </div>
             </div>
 
+            <!-- FIXED: This was missing, so date errors never showed -->
+            <p id="tripFormError" style="display:none;color:#C2410C;font-weight:700;margin:0 0 12px;"></p>
+
             <div class="form-field">
               <label for="tripNotes">Notes (optional)</label>
               <textarea id="tripNotes" placeholder="Anniversary trip, keep it relaxed"></textarea>
@@ -119,6 +122,5 @@
     </div>
   </div>
   <script src="../js/signup.js"></script>
-  
 </body>
 </html>

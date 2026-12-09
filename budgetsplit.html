@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Budget | TripBoard</title>
+    <link rel="stylesheet" href="css/Tripboard.css">
+    <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidenav">
+            <h1 class="head">Tripboard</h1>
+            <ol>
+                <li>
+                    <a href="dashboard.html">
+                        <span><i class="fa-solid fa-house-chimney"></i></span>
+                        Home
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="trip.html">
+                        <span><i class="fa-solid fa-location-dot"></i></span>
+                        Trips
+                    </a>
+                </li>
+                <li>
+                    <a href="Alert.html">
+                        <span><i class="fa-regular fa-bell"></i></span>
+                        Alert
+                    </a>
+                </li>
+                <li>
+                    <a href="Profile.html">
+                        <span><i class="fa-solid fa-user"></i></span>
+                        Profile
+                    </a>
+                </li>
+            </ol>
+        </div>
+        <div class="main">
+            <div class="top-nav">
+                <div class="search-container">
+                    <form onsubmit="return false;">
+                        <input class="search" id="search" placeholder="Search Trips, Ideas, People">
+                    </form>
+                </div>
+                <div class="inner-section">
+                   <button type="button" class="button2" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
+                    <button class="button3" id="userAvatar"></button>
+                </div>
+            </div>
+            <main class="page-content">
+                <section class="page-heading">
+                    <h1>New trip</h1>
+                    <p>Step 3 of 3</p>
+                </section>
+                <section class="progress-section">
+                    <div class="progress-item completed">
+                        <div class="progress-line"></div>
+                        <span>1. Basics</span>
+                    </div>
+                    <div class="progress-item completed">
+                        <div class="progress-line"></div>
+                        <span>2. Invite link</span>
+                    </div>
+                    <div class="progress-item active">
+                        <div class="progress-line"></div>
+                        <span>3. Budget and split</span>
+                    </div>
+                </section>
+                <div class="budget-page-layout">
+                    <section class="budget-content">
+                        <form id="budgetForm">
+                            <div class="form-group">
+                                <label for="tripBudget">Target budget for the whole trip</label>
+                                <div class="budget-input">
+                                    <span class="currency-symbol">₦</span>
+                                    <input type="number" id="tripBudget" placeholder="Enter your target budget" min="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Default way to split costs</label>
+                                <div class="split-options">
+                                    <label class="split-option active">
+                                        <input type="radio" name="splitType" value="equal" checked>
+                                        Equal
+                                    </label>
+                                    <label class="split-option">
+                                        <input type="radio" name="splitType" value="custom">
+                                        Custom
+                                    </label>
+                                    <label class="split-option">
+                                        <input type="radio" name="splitType" value="percent">
+                                        Percent
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="travellers">Travellers</label>
+                                <div class="travellers-input">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                        <circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                                        <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                                    </svg>
+                                    <input type="number" id="travellers" value="5" min="1" required>
+                                    <span>people</span>
+                                </div>
+                            </div>
+                            <div class="budget-info">
+                                <strong>How money works:</strong>
+                                TripBoard records costs and works out who owes whom.
+                                Members pay each other directly, outside the app, then
+                                mark it as settled. You can change the split on any
+                                single expense.
+                            </div>
+                            <div class="form-buttons">
+                                <button type="button" class="back-btn" id="budgetBackBtn">Back</button>
+                                <button type="submit" class="next-btn" id="createTripBtn">Create trip</button>
+                            </div>
+                        </form>
+                    </section>
+                    <section class="trip-preview-card">
+                        <h3>PREVIEW</h3>
+                        <div class="cover-preview" id="budgetCoverPreview">
+                            <span>Cover photo</span>
+                        </div>
+                        <h2 id="budgetPreviewName">Your trip name</h2>
+                        <p id="budgetPreviewDetails">Your travel dates · Your destination</p>
+                        <div class="budget-summary">
+                            <h4>BUDGET</h4>
+                            <div class="budget-row">
+                                <span>Target</span>
+                                <strong id="previewTotalBudget">₦0</strong>
+                            </div>
+                            <div class="budget-row">
+                                <span id="splitPreviewLabel">Per person (equal)</span>
+                                <strong id="previewPerPerson">₦0</strong>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="../../js/signup.js"></script>
+</body>
+</html>

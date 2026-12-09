@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts | TripBoard</title>
+  <link rel="stylesheet" href="css/Tripboard.css">
+  <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="layout">
+    <div class="sidenav">
+      <h1 class="head">Tripboard</h1>
+      <ol>
+        <li><a href="dashboard.html"><span><i class="fa-solid fa-house-chimney"></i></span>Home</a></li>
+        <li><a href="trip.html"><span><i class="fa-solid fa-location-dot"></i></span>Trips</a></li>
+        <li class="active"><a href="Alert.html"><span><i class="fa-regular fa-bell"></i></span>Alert</a></li>
+        <li><a href="Profile.html"><span><i class="fa-solid fa-user"></i></span>Profile</a></li>
+      </ol>
+    </div>
+    <div class="main page-alert">
+      <div class="top-nav">
+        <div class="search-container">
+          <form onsubmit="return false;">
+            <input class="search" id="search" placeholder="Search Trips, Ideas, People">
+          </form>
+        </div>
+        <div class="inner-section">
+          <button class="new-trip" id="newTripBtn">+ New trip</button>
+         <button type="button" class="button2" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
+          <button class="button3" id="userAvatar"></button>
+        </div>
+      </div>
+      <main class="page-content">
+        <div id="joinSuccessBanner" style="display:none;background:#E4EFEE;color:#0F5257;padding:14px;border-radius:14px;font-weight:700;margin-bottom:16px;"></div>
+        <section class="page-heading">
+          <h1>Alerts</h1>
+          <p id="unreadCount">0 unread</p>
+        </section>
+        <div class="alert-layout">
+          <section class="alert-left">
+            <div class="alert-tabs" id="alertTabs">
+              <button class="active" data-filter="all">All</button>
+              <button data-filter="request">Requests</button>
+              <button data-filter="vote">Votes</button>
+              <button data-filter="money">Money</button>
+            </div>
+            <div id="notifList" class="alert-list"></div>
+          </section>
+          <section class="alert-detail" id="alertDetail">
+            <p class="detail-empty">Select an alert to see details</p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/signup.js"></script>
+</body>
+</html>

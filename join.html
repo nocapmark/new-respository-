@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join a Trip | TripBoard</title>
+    <link rel="stylesheet" href="css/Tripboard.css">
+    <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    
+    <div class="layout">
+        <aside class="sidenav">
+            <div class="head"><h2>Tripboard</h2></div>
+            <ol>
+                <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li class="active"><a href="Create-trips.html"><i class="fa-solid fa-plane"></i> Trips</a></li>
+                <li><a href="Alert.html"><i class="fa-regular fa-bell"></i> Alert</a></li>
+                <li><a href="Profile.html"><i class="fa-regular fa-user"></i> Profile</a></li>
+            </ol>
+        </aside>
+        <div class="main">
+            <header class="top-nav">
+                <div class="search-container">
+                    <input type="search" id="search" placeholder="Search...">
+                </div>
+                <div class="inner-section">
+                    <button type="button" class="button2" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
+                    <button type="button" class="button3" id="userAvatar"></button>
+                </div>
+            </header>
+            <main class="join-trip-page">
+                <div class="join-trip-layout">
+                    <section class="join-trip-card">
+                        <span class="invite-badge">Invite link</span>
+                        <h2 id="joinTripName">Trip name</h2>
+                        <p class="trip-details" id="joinTripDetails">Trip dates · Destination</p>
+                        <div class="join-trip-cover" id="joinTripCover"><span>Trip cover</span></div>
+                        <div class="trip-organiser">
+                            <div class="organiser-avatar" id="organiserAvatar">?</div>
+                            <div class="organiser-details">
+                                <h3 id="organiserName">Trip organiser</h3>
+                                <p id="memberCount">0 members so far</p>
+                            </div>
+                            <div class="member-avatars" id="memberAvatars"></div>
+                        </div>
+                    </section>
+                    <section class="join-trip-card request-card">
+                        <h2>Ask to join</h2>
+                        <p id="joinTripDescription">The trip organiser reviews every request. You will get an alert once you are in.</p>
+                        <form id="joinTripForm">
+                            <label for="memberName">Your name</label>
+                            <div class="name-input-wrapper">
+                                <svg class="name-input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-2a7 7 0 0 1 14 0v2"></path></svg>
+                                <input type="text" id="memberName" placeholder="Enter your name" required>
+                            </div>
+                            <label for="memberEmail" style="margin-top:14px;display:block;">Email (optional)</label>
+                            <div class="name-input-wrapper">
+                                <input type="email" id="memberEmail" placeholder="you@email.com" style="padding-left:14px;">
+                            </div>
+                            <button type="submit" class="request-join-btn" id="joinTripBtn">Request to join</button>
+                            <button type="button" class="not-now-btn" id="notNowBtn">Not now</button>
+                        </form>
+                        <div class="join-trip-note">Any costs are shared between members. Tripboard only records who paid what, it does not take payments.</div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="../js/signup.js"></script>
+</body>
+</html>

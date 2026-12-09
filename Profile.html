@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | TripBoard</title>
+  <link rel="stylesheet" href="css/Tripboard.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="layout">
+    <div class="sidenav">
+      <h1 class="head">Tripboard</h1>
+      <ol>
+        <li><a href="dashboard.html"><span><i class="fa-solid fa-house-chimney"></i></span>Home</a></li>
+        <li><a href="trip.html"><span><i class="fa-solid fa-location-dot"></i></span>Trips</a></li>
+        <li><a href="Alert.html"><span><i class="fa-regular fa-bell"></i></span>Alert</a></li>
+        <li class="active"><a href="Profile.html"><span><i class="fa-solid fa-user"></i></span>Profile</a></li>
+      </ol>
+    </div>
+    <div class="main page-profile">
+      <div class="top-nav">
+        <div class="search-container">
+          <form onsubmit="return false;">
+            <input class="search" id="search" placeholder="Search Trips, Ideas, People">
+          </form>
+        </div>
+        <div class="inner-section">
+          <button class="new-trip" id="newTripBtn">+ New trip</button>
+         <button type="button" class="button2" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
+          <button class="button3" id="userAvatar">AM</button>
+        </div>
+      </div>
+
+      <main class="page-content">
+        <section class="page-heading">
+          <h1>Profile</h1>
+        </section>
+
+        <div class="profile-layout">
+          <div class="profile-left">
+            <section class="profile-card">
+              <div class="profile-top">
+                <div class="profile-avatar" id="profileAvatar">AM</div>
+                <div>
+                  <h2 id="profileName">Your name</h2>
+                  <p id="profileEmail">your@email.com</p>
+                  <button class="edit-link" id="editProfileBtn">Edit profile</button>
+                </div>
+              </div>
+              <div class="profile-stats">
+                <div><strong id="tripsCount">0</strong><span>Trips</span></div>
+                <div><strong id="votesCount">0</strong><span>Votes cast</span></div>
+                <div><strong id="organisingCount">0</strong><span>Organising</span></div>
+              </div>
+            </section>
+
+            <h3 class="section-label">SUPPORT</h3>
+            <section class="menu-card">
+              <button class="menu-row" id="helpBtn"><span>Help centre</span><span>›</span></button>
+              <button class="menu-row" id="termsBtn"><span> Terms and privacy</span><span>›</span></button>
+              <button class="menu-row" id="logoutBtn"><span>↪ Log out</span><span>›</span></button>
+            </section>
+          </div>
+
+          <div class="profile-right">
+            <h3 class="section-label">ACCOUNT</h3>
+            <section class="menu-card">
+              <button class="menu-row" id="nameRow"><span><span><i class="fa-solid fa-user"></i></span> Name and photo</span><span><span id="accountName">—</span> ›</span></button>
+              <button class="menu-row" id="emailRow"><i class="fa-regular fa-envelope"></i><span><span id="accountEmail">—</span> ›</span></button>
+              <button class="menu-row" id="passwordRow"><i class="fa-solid fa-lock"></i><span>Change ›</span></button>
+              <button class="menu-row" id="currencyRow"><span>₦ Currency</span><span>Naira  ›</span></button>
+            </section>
+
+            <h3 class="section-label">NOTIFICATIONS</h3>
+            <section class="menu-card">
+              <label class="toggle-row"><span>Join requests</span><span class="toggle-switch"><input type="checkbox" id="notifJoin" checked><span class="toggle-slider"></span></span></label>
+              <label class="toggle-row"><span>New ideas and votes</span><span class="toggle-switch"><input type="checkbox" id="notifVotes" checked><span class="toggle-slider"></span></span></label>
+              <label class="toggle-row"><span>Costs added to trips</span><span class="toggle-switch"><input type="checkbox" id="notifCosts" checked><span class="toggle-slider"></span></span></label>
+              <label class="toggle-row"><span>Daily trip digest</span><span class="toggle-switch"><input type="checkbox" id="notifDigest"><span class="toggle-slider"></span></span></label>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/signup.js"></script>
+</body>
+</html>

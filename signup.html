@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tripboard - Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="css/signup.css">
+</head>
+<body>
+<main class="sign-up-container">
+  <section class="signup-left">
+    <div class="brand-content">
+      <h1>Tripboard</h1>
+      <p>Plan trips together, not in a group chat.</p>
+      <ul>
+        <li><i class="ph ph-check"></i> Shared itinerary everyone can edit</li>
+        <li><i class="ph ph-check"></i> Vote on ideas, majority wins</li>
+        <li><i class="ph ph-check"></i> Track costs and who owes whom</li>
+        <li><i class="ph ph-check"></i> Packing and tasks in one place</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="signup-right">
+    <div class="form-content">
+      <div class="tabs">
+        <button type="button" id="signup-tab" class="tab active">Sign up</button>
+        <button type="button" id="login-tab" class="tab">Log in</button>
+      </div>
+
+      <form class="auth-form" id="authForm">
+        <div class="field" id="name-field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" placeholder="Amaka Obi">
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input-wrap">
+            <i class="ph ph-envelope-simple"></i>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <i class="ph ph-lock-simple"></i>
+            <input type="password" id="password" placeholder="At least 8 characters" required minlength="8">
+          </div>
+        </div>
+
+        <p id="auth-error" style="color: red; font-size: 14px; display: none;"></p>
+
+        <a href="#" id="forgot-link" class="forgot-link" style="display: none;">Forgot password?</a>
+        <button type="submit" id="submit-btn" class="btn-primary">Create account</button>
+      </form>
+
+      <div class="divider"><span>or</span></div>
+      <button class="btn-google" type="button" id="google-btn">Continue with Google</button>
+      <p class="terms">By continuing you accept the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+      <p><a href="join-trip.html" class="join-link">Opened a trip link? Join with it</a></p>
+    </div>
+  </section>
+</main>
+<script src="../js/signup.js"></script>
+</body>
+</html>

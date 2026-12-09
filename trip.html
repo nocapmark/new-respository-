@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trips | TripBoard</title>
+  <link rel="stylesheet" href="css/Tripboard.css">
+  <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="layout">
+    <div class="sidenav">
+      <h1 class="head">Tripboard</h1>
+      <ol>
+        <li><a href="dashboard.html"><span><i class="fa-solid fa-house-chimney"></i></span>Home</a></li>
+        <li class="active"><a href="trip.html"><span><i class="fa-solid fa-location-dot"></i></span>Trips</a></li>
+        <li><a href="Alert.html"><span><i class="fa-regular fa-bell"></i></span>Alert</a></li>
+        <li><a href="Profile.html"><span><i class="fa-solid fa-user"></i></span>Profile</a></li>
+      </ol>
+    </div>
+    <div class="main page-trips">
+      <div class="top-nav">
+        <div class="search-container">
+          <form onsubmit="return false;">
+            <input class="search" id="search" placeholder="Search Trips,Ideas,People">
+          </form>
+        </div>
+        <div class="inner-section">
+          <button class="new-trip" id="newTripBtn">+ New trip</button>
+          <button class="button2" id="notifBtn"><span><i class="fa-regular fa-bell"></i></span></button>
+          <button class="button3" id="userAvatar">AM</button>
+        </div>
+      </div>
+      <div class="content" id="dashboardContent">
+        <div class="trips-head">
+          <h1>Trips</h1>
+          <p>All the trips you organise or have joined</p>
+        </div>
+        <div class="tabs">
+          <button class="active" data-tab="upcoming">Upcoming</button>
+          <button data-tab="past">Past</button>
+          <button data-tab="invites">Invites</button>
+        </div>
+        <div class="trips-grid" id="tripsGrid"></div>
+        <p id="emptyMsg"></p>
+      </div>
+    </div>
+  </div>
+  <script src="../js/signup.js"></script>
+</body>
+</html>

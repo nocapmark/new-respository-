@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TripBoard</title>
+    <link rel="stylesheet" href="css/Tripboard.css">
+    <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidenav">
+            <div class="head"><h2>Tripboard</h2></div>
+            <ol>
+                <li class="active"><a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="trip.html"><i class="fa-solid fa-plane"></i> Trips</a></li>
+                <li><a href="Alert.html"><i class="fa-regular fa-bell"></i> Alert</a></li>
+                <li>
+                    <a href="Profile.html">
+                        <span><i class="fa-solid fa-user"></i></span>
+                        Profile
+                    </a>
+                </li>
+            </ol>
+        </aside>
+        <div class="main page-home">
+            <header class="top-nav">
+                <div class="search-container">
+                    <input type="search" id="search" placeholder="Search trips, ideas, people">
+                </div>
+                <div class="inner-section">
+                    <button type="button" class="new-trip" id="newTripBtn">+ New trip</button>
+                    <button type="button" class="button2" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
+                    <button type="button" class="button3" id="userAvatar"></button>
+                </div>
+            </header>
+            <main class="dashboard-page">
+                <div class="dash-greet">
+                    <h1>Hi, <span id="dashName"></span></h1>
+                    <p id="dashSub"></p>
+                </div>
+                <div class="dash-grid">
+                    <div class="dash-col">
+                        <section class="featured-trip" id="featuredTrip">
+                            <div class="trip-card-top">
+                                <span class="trip-pill" id="featuredStatus">Planning</span>
+                                <div class="trip-members" id="featuredMembers"></div>
+                            </div>
+                            <h2 id="featuredName"></h2>
+                            <p class="featured-meta" id="featuredMeta"></p>
+                            <div class="featured-bottom">
+                                <div>
+                                    <strong class="days-big" id="daysToGo"></strong>
+                                    <span class="days-label" id="daysLabel"></span>
+                                </div>
+                                <div class="packing-wrap" id="packingWrap">
+                                    <span id="packingLabel"></span>
+                                    <div class="packing-bar"><div class="packing-fill" id="packingFill"></div></div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="dash-card">
+                            <h3 class="dash-label">RECENT ACTIVITY</h3>
+                            <div class="activity-list" id="activityList"></div>
+                            <p class="dash-empty" id="activityEmpty">No activity yet.</p>
+                        </section>
+                    </div>
+                    <div class="dash-col">
+                        <h3 class="dash-label">NEEDS YOUR ATTENTION</h3>
+                        <div class="attention-list" id="attentionList"></div>
+                        <p class="dash-empty" id="attentionEmpty">Nothing needs your attention.</p>
+                    </div>
+                    <div class="dash-col">
+                        <div class="dash-trips-head"><h3 class="dash-label">YOUR TRIPS</h3><a href="trip.html" class="see-all">See all</a></div>
+                        <div class="mini-trips" id="miniTrips"></div>
+                        <p class="dash-empty" id="tripsEmpty">No trips yet.</p>
+                        <a class="mini-trip mini-trip-add" href="Create-trips.html"><b>+</b><span>Start a new trip</span></a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="../js/signup.js"></script>
+</body>
+</html>

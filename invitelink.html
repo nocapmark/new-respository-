@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invite Members | TripBoard</title>
+  <link rel="stylesheet" href="css/Tripboard.css">
+  <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="layout">
+    <div class="sidenav">
+      <h1 class="head">Tripboard</h1>
+      <ol>
+        <li>
+          <a href="../dashboard.html">
+            <span><i class="fa-solid fa-house-chimney"></i></span>
+            Home
+          </a>
+        </li>
+        <li class="active">
+        <a href="trip.html">
+            <span><i class="fa-solid fa-location-dot"></i></span>
+            Trips
+          </a>
+        </li>
+        <li>
+          <a href="Alert.html">
+            <span><i class="fa-regular fa-bell"></i></span>
+            Alert
+          </a>
+        </li>
+        <li>
+          <a href="../Profile.html">
+            <span><i class="fa-solid fa-user"></i></span>
+            Profile
+          </a>
+        </li>
+      </ol>
+    </div>
+
+    <div class="main">
+      <div class="top-nav">
+        <div class="search-container">
+          <form onsubmit="return false;">
+            <input class="search" id="search" placeholder="Search Trips, Ideas, People">
+          </form>
+        </div>
+        <div class="inner-section">
+          <button type="button" class="button2" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
+          <button class="button3" id="userAvatar">AM</button>
+        </div>
+      </div>
+
+      <main class="page-content">
+        <section class="page-heading">
+          <h1>New trip</h1>
+          <p>Step 2 of 3</p>
+        </section>
+
+        <section class="progress-section">
+          <div class="progress-item completed">
+            <div class="progress-line"></div>
+            <span>1. Basics</span>
+          </div>
+          <div class="progress-item active">
+            <div class="progress-line"></div>
+            <span>2. Invite link</span>
+          </div>
+          <div class="progress-item">
+            <div class="progress-line"></div>
+            <span>3. Budget and split</span>
+          </div>
+        </section>
+
+        <div class="invite-page-layout">
+          <section class="invite-content">
+            <p class="invite-description">
+              Share one link, people join with your approval.
+            </p>
+
+            <div class="invite-link-card">
+              <div class="invite-link">
+                <div class="invite-url">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <span id="inviteLink">tripboard.app/j/cpt-escape-7Kx2</span>
+                </div>
+                <button type="button" id="copyLinkBtn">Copy</button>
+              </div>
+            </div>
+
+            <button type="button" class="whatsapp-btn" id="whatsappBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4m-5 5 5-5 5 5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Share on WhatsApp
+            </button>
+
+            <div class="invite-setting">
+              <div class="setting-text">
+                <h3>Approve each person</h3>
+                <p>You confirm every join request</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="approveMembers" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="invite-setting">
+              <div class="setting-text">
+                <h3>Members can invite others</h3>
+                <p id="membersInviteText">Off: only organizers can share the link</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="membersCanInvite">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" class="back-btn" id="backBtn">Back</button>
+              <button type="button" class="next-btn" id="nextBudgetBtn">Next: budget and split</button>
+            </div>
+          </section>
+
+          <section class="trip-preview-card">
+            <h3>PREVIEW</h3>
+            <div class="cover-preview" id="inviteCoverPreview">
+              <span id="coverPlaceholder">Cover photo</span>
+            </div>
+            <h2 id="invitePreviewName">Your trip name</h2>
+            <p id="invitePreviewDetails">Your travel dates · Your destination</p>
+            <div class="preview-settings">
+              <span id="approvalText">Organizer approves</span>
+              <span class="preview-badge" id="approvalBadge">Link only</span>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+ <script src="../js/signup.js"></script>
+</body>
+</html>

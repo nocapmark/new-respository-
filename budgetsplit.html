@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trip Budget | TripBoard</title>
-    <link rel="stylesheet" href="../css/Tripboard.css">
+    <link rel="stylesheet" href="css/Tripboard.css">
     <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
 </head>
  <body class="page-budget">
@@ -37,6 +37,10 @@
                     </a>
                 </li>
             </ol>
+            <div class="sidenav-note">
+                <strong>Tripboard tracks costs only.</strong><br>
+                It does not book travel, flights, or hotels.
+            </div>
         </div>
         <div class="main">
             <div class="top-nav">
@@ -46,6 +50,7 @@
                     </form>
                 </div>
                 <div class="inner-section">
+                   <button type="button" class="new-trip" id="newTripBtn">+ New trip</button>
                    <button type="button" class="button2" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
                     <button class="button3" id="userAvatar"></button>
                 </div>
@@ -99,7 +104,7 @@
                             <div class="form-group">
                                 <label for="travellers">Travellers</label>
                                 <div class="travellers-input">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                                         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
                                         <circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
                                         <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>

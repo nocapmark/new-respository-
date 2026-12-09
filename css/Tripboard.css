@@ -1,4 +1,3 @@
-
 *{
     margin:0;
     padding:0;
@@ -489,7 +488,6 @@ li.active a{
     color:#0F5257;
     font-weight:700;
 }
-/* === INVITE LINK — matched to screenshot === */
 .invite-page-layout{
     display:flex;
     gap:24px;
@@ -537,6 +535,12 @@ li.active a{
     flex:1;
     min-width:0;
 }
+.invite-url svg{
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+    color:#14282B;
+}
 .invite-url span{
     font-weight:700;
     font-size:16px;
@@ -573,6 +577,11 @@ li.active a{
     align-items:center;
     justify-content:center;
     gap:8px;
+}
+.whatsapp-btn svg{
+    width:18px;
+    height:18px;
+    flex-shrink:0;
 }
 .invite-setting{
     display:flex;
@@ -786,19 +795,39 @@ li.active a{
     border:1px solid #e5e5e5;
     border-radius:14px;
     padding:0 16px;
+    min-width:0;
+    overflow:hidden;
+}
+.travellers-input svg{
+    width:20px !important;
+    height:20px !important;
+    min-width:20px;
+    min-height:20px;
+    flex-shrink:0;
+    color:#6b7280;
+    display:block;
+}
+.travellers-input > span:first-child{
+    font-size:18px;
+    line-height:1;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
 }
 .travellers-input input{
     border:none;
     outline:none;
     width:100%;
+    min-width:0;
     padding:15px 0;
     font-size:15px;
     font-family:inherit;
 }
-.travellers-input span{
+.travellers-input > span:last-child{
     color:#6b7280;
     font-size:14px;
     flex-shrink:0;
+    white-space:nowrap;
 }
 .budget-info{
     background:#E4EFEE;
@@ -1581,6 +1610,142 @@ li.active a{
     background:#fffdfb;
     text-align:center;
 }
+@media (min-width: 701px) and (max-width: 1024px){
+    .layout{
+        flex-direction:row;
+        height:100vh;
+    }
+    .sidenav{
+        position:relative;
+        bottom:auto;
+        left:auto;
+        right:auto;
+        width:72px;
+        min-width:72px;
+        height:auto;
+        padding:20px 8px;
+        flex-direction:column;
+        gap:12px;
+        border-top:0;
+        border-right:1px solid #E6DFD0;
+        border-bottom:0;
+        border-left:0;
+        z-index:1;
+    }
+    .sidenav > .head{
+        display:none;
+    }
+    .sidenav-note{
+        display:none;
+    }
+    .sidenav ol{
+        flex-direction:column;
+        gap:6px;
+        justify-content:flex-start;
+    }
+    .sidenav ol li{
+        flex:none;
+        border-radius:12px;
+        display:flex;
+        justify-content:center;
+    }
+    .sidenav ol li a{
+        font-size:0;
+        padding:12px 0;
+        gap:0;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        flex:none;
+        width:56px;
+        height:56px;
+        line-height:1;
+        color:transparent;
+    }
+    .sidenav ol li a span,
+    .sidenav ol li a i{
+        font-size:24px;
+        line-height:1;
+        color:#4A5A5C;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+    .sidenav ol li.active a span,
+    .sidenav ol li.active a i{
+        color:#0F5257;
+    }
+    .sidenav ol li a svg{
+        width:24px;
+        height:24px;
+    }
+    .sidenav ol li.active{
+        background:#E4EFEE;
+    }
+    .main{
+        padding-bottom:0;
+    }
+    .top-nav{
+        padding:0 20px;
+        height:64px;
+        position:sticky;
+        top:0;
+        z-index:90;
+        justify-content:space-between;
+    }
+    .top-nav::before{
+        content:"Tripboard";
+        font-size:20px;
+        font-weight:800;
+        color:#14282B;
+        white-space:nowrap;
+    }
+    .page-home .top-nav::before{ content:"Home"; }
+    .page-trips .top-nav::before{ content:"Trips"; }
+    .page-alert .top-nav::before{ content:"Alerts"; }
+    .page-profile .top-nav::before{ content:"Profile"; }
+    .page-create .top-nav::before{ content:"New trip"; }
+    .page-invite .top-nav::before{ content:"Invite"; }
+    .page-budget .top-nav::before{ content:"Budget"; }
+    .page-join .top-nav::before{ content:"Join trip"; }
+    .search-container{
+        display:none;
+    }
+    .top-nav .inner-section{
+        margin-left:auto;
+        gap:8px;
+    }
+    .new-trip{
+        display:none;
+    }
+    .button3{
+        display:flex;
+    }
+    .content,
+    .dashboard-page,
+    .page-content,
+    .join-trip-page{
+        padding:20px;
+    }
+    .create-wrap,
+    .invite-page-layout,
+    .budget-page-layout,
+    .join-trip-layout,
+    .alert-layout{
+        flex-direction:column;
+        gap:16px;
+    }
+    .preview-card,
+    .trip-preview-card{
+        display:none;
+    }
+    .dash-grid{
+        grid-template-columns:1fr 1fr;
+    }
+    .trips-grid{
+        grid-template-columns:repeat(2, 1fr);
+    }
+}
 @media (max-width: 700px){
     .layout{
         flex-direction:column;
@@ -1611,6 +1776,9 @@ li.active a{
         border-bottom:0;
     }
     .sidenav > .head{
+        display:none;
+    }
+    .sidenav-note{
         display:none;
     }
     .sidenav ol{
@@ -2100,25 +2268,4 @@ li.active a{
         width:100%;
         max-width:100%;
     }
-}
-.sidenav-note{
-    margin-top:auto;
-    background:#FFF8E7;
-    border:1px solid #F1EAD9;
-    border-radius:14px;
-    padding:14px 16px;
-    font-size:13px;
-    line-height:1.5;
-    color:#6B5D3A;
-}
-.invite-url svg{
-    width:18px;
-    height:18px;
-    flex-shrink:0;
-    color:#14282B;
-}
-.whatsapp-btn svg{
-    width:18px;
-    height:18px;
-    flex-shrink:0;
 }

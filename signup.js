@@ -91,7 +91,6 @@ function getDaysToGo(startDate, endDate) {
   const diff = Math.round((e - s) / 86400000);
   return diff < 0 ? 0 : diff;
 }
-// FIX: returns a signed number (negative if in the past) or null if the date is invalid
 function getDaysUntil(dateValue) {
   const target = parseDateSafe(dateValue);
   if (!target) return null;
@@ -106,7 +105,7 @@ async function apiFetch(path, options = {}) {
     ...options,
     headers: {
       ...(options.body ? { "Content-Type": "application/json" } : {}),
-      ...(token ? { Authorization: Bearer ${token} } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.headers || {})
     }
   });
@@ -137,7 +136,7 @@ function setAvatar() {
 }
 setAvatar();
 if (!localStorage.getItem("tripboard_name") && getToken()) {
-  fetch(API + "/users/me", { headers: { Authorization: Bearer ${getToken()} } })
+  fetch(API + "/users/me", { headers: { Authorization: `Bearer ${getToken()}` } })
     .then(r => r.json())
     .then(d => {
       const name = d.data?.name || d.name || "";
@@ -279,7 +278,7 @@ if (authForm) {
         userName = data.data?.user?.name || data.data?.name || localStorage.getItem("tripboard_name") || "";
         if (!userName && newToken) {
           try {
-            const meRes = await fetch(API + "/users/me", { headers: { Authorization: Bearer ${newToken} } });
+            const meRes = await fetch(API + "/users/me", { headers: { Authorization: `Bearer ${newToken}` } });
             const meData = await meRes.json();
             userName = meData.data?.name || meData.name || "";
           } catch (err) {}
@@ -294,8 +293,6 @@ if (authForm) {
         localStorage.setItem("tripboard_name", userName);
         localStorage.setItem("tripboard_initials", getInitials(userName));
       }
-      // FIX: always make sure the stored user has the email the person just typed,
-      // so ownership checks never run against an empty email
       const apiUser = data.data?.user || data.data || {};
       const storedUser = { ...apiUser, name: apiUser.name || userName, email: apiUser.email || email };
       localStorage.setItem("tripboard_user", JSON.stringify(storedUser));
@@ -355,11 +352,11 @@ if (tripsGrid) {
     if (q) list = list.filter(t => (t.name + " " + t.destination).toLowerCase().includes(q));
     if (emptyMsg) emptyMsg.textContent = list.length === 0 ? "No trips here yet." : "";
     let html = list.map(t => {
-      const membersHtml = t.members.map((m, i) => <span style="background:${colors[i % colors.length]}">${m}</span>).join("");
+      const membersHtml = t.members.map((m, i) => `<span style="background:${colors[i % colors.length]}">${m}</span>`).join("");
       const dateText = (t.departureDate && t.returnDate) ? fmtShort(t.departureDate) + " - " + fmtFull(t.returnDate) + (t.destination ? " · " + t.destination : "") : (t.destination || "");
-      return <div class="trip-card ${t.dark ? "dark" : ""}" onclick="openTrip('${t.id}')"><div class="trip-card-top"><span class="trip-pill">${t.status}</span><div class="trip-members">${membersHtml}</div></div><h3>${t.name}</h3><small>${dateText}</small></div>;
+      return `<div class="trip-card ${t.dark ? "dark" : ""}" onclick="openTrip('${t.id}')"><div class="trip-card-top"><span class="trip-pill">${t.status}</span><div class="trip-members">${membersHtml}</div></div><h3>${t.name}</h3><small>${dateText}</small></div>`;
     }).join("");
-    html += <div class="trip-card trip-add" onclick="goNewTrip()"><b>+</b><span>Start a new trip</span></div>;
+    html += `<div class="trip-card trip-add" onclick="goNewTrip()"><b>+</b><span>Start a new trip</span></div>`;
     tripsGrid.innerHTML = html;
   }
   async function loadTrips() {
@@ -383,7 +380,7 @@ if (tripsGrid) {
     renderTrips();
     if (!getToken()) return;
     try {
-      const res = await fetch(API + "/trips", { headers: { Authorization: Bearer ${getToken()} } });
+      const res = await fetch(API + "/trips", { headers: { Authorization: `Bearer ${getToken()}` } });
       const data = await res.json();
       const trips = data.data || [];
       if (trips.length > 0) {
@@ -492,7 +489,7 @@ if (tripForm) {
     }
     if (getToken()) {
       try {
-        const res = await fetch(API + "/trips/" + encodeURIComponent(id), { headers: { Authorization: Bearer ${getToken()} } });
+        const res = await fetch(API + "/trips/" + encodeURIComponent(id), { headers: { Authorization: `Bearer ${getToken()}` } });
         const data = await res.json();
         const t = data.data || data;
         if (t && (t.name || t.tripName)) fillTripForm(t);
@@ -525,7 +522,7 @@ if (tripForm) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function () {
-        coverPreview.style.backgroundImage = url('${reader.result}');
+        coverPreview.style.backgroundImage = `url('${reader.result}')`;
         if (coverPlaceholder) coverPlaceholder.style.display = "none";
         if (coverUploadText) coverUploadText.textContent = file.name;
         sessionStorage.setItem("tripCoverPhoto", reader.result);
@@ -610,7 +607,7 @@ if (tripForm) {
     try {
       const res = await fetch(API + "/trips", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: Bearer ${getToken()} },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${getToken()}` },
         body: JSON.stringify({
           name: tripData.name,
           destination: tripData.destination,
@@ -620,7 +617,10 @@ if (tripForm) {
         })
       });
       const data = await res.json();
-      if (data.data && data.data.id) localStorage.setItem("currentTripId", data.data.id);
+      if (data.data && data.data.id) {
+        localStorage.setItem("currentTripId", data.data.id);
+        sessionStorage.setItem("tripboard_invite_trip_id", data.data.id);
+      }
     } catch (err) {}
     window.location.href = "invitelink.html";
   });
@@ -653,20 +653,22 @@ if (inviteLinkEl) {
       if (s && e) detEl.textContent = s.split(" ")[0] + "-" + e.split(" ")[0] + " " + e.split(" ").slice(1).join(" ") + " · " + savedTrip.destination;
     }
     if (savedTrip.tripName) {
+      const tripId = localStorage.getItem("currentTripId") || sessionStorage.getItem("tripboard_invite_trip_id") || "";
       const slug = savedTrip.tripName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       const code = slug + "-7Kx2";
-      const inviteUrl = window.location.origin + "/join.html?trip=" + code;
+      const inviteUrl = window.location.origin + "/join.html?trip=" + code + (tripId ? "&id=" + encodeURIComponent(tripId) : "");
       inviteLinkEl.textContent = inviteUrl;
-      const inviteData = { ...savedTrip, ownerEmail: savedTrip.ownerEmail || getCurrentUserEmail(), ownerName: savedTrip.ownerName || getCurrentUserName() };
+      const inviteData = { ...savedTrip, ownerEmail: savedTrip.ownerEmail || getCurrentUserEmail(), ownerName: savedTrip.ownerName || getCurrentUserName(), tripId: tripId };
       localStorage.setItem("tripboard_invite_" + code, JSON.stringify(inviteData));
       sessionStorage.setItem("tripboard_invite_code", code);
+      if (tripId) sessionStorage.setItem("tripboard_invite_trip_id", tripId);
     }
   }
   if (savedCover) {
     const cover = document.getElementById("inviteCoverPreview");
     const ph = document.getElementById("coverPlaceholder");
     if (cover) {
-      cover.style.backgroundImage = url('${savedCover}');
+      cover.style.backgroundImage = `url('${savedCover}')`;
       if (ph) ph.style.display = "none";
     }
   }
@@ -684,7 +686,7 @@ if (inviteLinkEl) {
   if (whatsappBtn) {
     whatsappBtn.addEventListener("click", function () {
       const link = inviteLinkEl.textContent.trim();
-      window.open(https://wa.me/?text=${encodeURIComponent("Join my trip on TripBoard! " + link)}, "_blank");
+      window.open(`https://wa.me/?text=${encodeURIComponent("Join my trip on TripBoard! " + link)}`, "_blank");
     });
   }
   function updateApproval() {
@@ -738,7 +740,7 @@ if (budgetForm) {
     }
   }
   if (savedCover && coverPreview) {
-    coverPreview.style.backgroundImage = url('${savedCover}');
+    coverPreview.style.backgroundImage = `url('${savedCover}')`;
     const sp = coverPreview.querySelector("span");
     if (sp) sp.style.display = "none";
   }
@@ -779,8 +781,6 @@ if (budgetForm) {
       travellers: Number(travellersInput.value),
       splitType: selected
     };
-    // FIX: fall back to the saved local trip so dates are not blanked
-    // when tripDetails is missing from sessionStorage
     const existing = scopedGetJson("tripboard_trips", []).find(t => String(t.id) === String(tripId));
     const finalTrip = {
       ...(existing || {}),
@@ -811,7 +811,7 @@ if (budgetForm) {
     try {
       await apiFetch("/trips/" + tripId + "/budget", {
         method: "POST",
-        body: JSON.stringify({ currency: "NGN", estimatedBudget: budgetData.targetBudget, notes: Travellers: ${budgetData.travellers}, Split: ${selected} })
+        body: JSON.stringify({ currency: "NGN", estimatedBudget: budgetData.targetBudget, notes: `Travellers: ${budgetData.travellers}, Split: ${selected}` })
       });
     } catch (err) {}
     window.location.href = "dashboard.html";
@@ -832,8 +832,6 @@ function randomAlertColor() {
   const colors = ["#0f5b5b", "#c2410c", "#5b4b8a", "#7a8a2a", "#b45309", "#be185d", "#2a4b8a"];
   return colors[Math.floor(Math.random() * colors.length)];
 }
-// FIX: the joiner's preview of someone else's trip lives under its own key,
-// so it never mixes with "tripDetails" (the user's OWN trip)
 const JOIN_PREVIEW_KEY = "tripboard_join_preview";
 function addJoinRequest(name, email) {
   const tripDetails = JSON.parse(sessionStorage.getItem(JOIN_PREVIEW_KEY) || "null");
@@ -866,7 +864,6 @@ function addJoinRequest(name, email) {
   localStorage.setItem("tripboard_alerts", JSON.stringify(alerts));
   return true;
 }
-// FIX: strict, deny by default. Only an exact email match counts as owner.
 function isCurrentUserOwnerOfAlert(alert) {
   if (!alert || !alert.ownerEmail) return false;
   const me = getCurrentUserEmail().toLowerCase();
@@ -916,7 +913,6 @@ if (joinForm) {
     }
     sessionStorage.setItem("tripboard_just_requested", name);
     localStorage.setItem("tripboard_pending_join", "1");
-    // FIX: clean up the joiner's session so nothing from the creator's trip is left behind
     sessionStorage.removeItem(JOIN_PREVIEW_KEY);
     sessionStorage.removeItem("tripDetails");
     sessionStorage.removeItem("createdTrip");
@@ -931,7 +927,6 @@ if (joinForm) {
       submitBtnJoin2.disabled = true;
       submitBtnJoin2.textContent = "Request Sent - Waiting for Approval";
     }
-    // FIX: always land on the joiner's own dashboard, never the alerts page
     setTimeout(() => { window.location.replace("dashboard.html"); }, 800);
   });
   const notNow = document.getElementById("notNowBtn");
@@ -942,11 +937,39 @@ if (joinForm) {
 }
 const joinTripNameEl = document.getElementById("joinTripName");
 if (joinTripNameEl) {
-  const code = new URLSearchParams(window.location.search).get("trip");
-  const saved = code ? JSON.parse(localStorage.getItem("tripboard_invite_" + code) || "null") : null;
-  const fallback = JSON.parse(sessionStorage.getItem("tripDetails") || "null");
-  const trip = saved || fallback;
-  if (trip) {
+  (async function loadJoinTrip() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("trip");
+    const tripId = params.get("id");
+    let trip = null;
+    if (code) {
+      try { trip = JSON.parse(localStorage.getItem("tripboard_invite_" + code) || "null"); } catch (e) {}
+    }
+    if (!trip) {
+      try { trip = JSON.parse(sessionStorage.getItem("tripDetails") || "null"); } catch (e) {}
+    }
+    if (!trip && tripId && getToken()) {
+      try {
+        const data = await apiFetch("/trips/" + encodeURIComponent(tripId));
+        const t = data.data || data;
+        if (t && (t.name || t.tripName)) {
+          trip = {
+            tripName: t.name || t.tripName,
+            destination: t.destination || "",
+            startDate: toDateInputValue(t.departureDate || t.startDate || ""),
+            endDate: toDateInputValue(t.returnDate || t.endDate || ""),
+            ownerEmail: t.ownerEmail || t.owner?.email || t.createdBy?.email || "",
+            ownerName: t.ownerName || t.owner?.name || t.createdBy?.name || "",
+            tripId: t.id || tripId
+          };
+        }
+      } catch (e) {}
+    }
+    if (!trip && code) {
+      joinTripNameEl.textContent = code.replace(/-/g, " ").replace("7Kx2", "").trim() || "Trip";
+      return;
+    }
+    if (!trip) return;
     joinTripNameEl.textContent = trip.tripName || trip.name || "Trip";
     const d = document.getElementById("joinTripDetails");
     if (d && (trip.startDate || trip.departureDate) && (trip.endDate || trip.returnDate)) {
@@ -964,8 +987,7 @@ if (joinTripNameEl) {
     const countEl = document.getElementById("memberCount");
     if (countEl) countEl.textContent = "1 member so far";
     const avBox = document.getElementById("memberAvatars");
-    if (avBox) avBox.innerHTML = <span style="background:#0F5257">${getInitials(orgName)}</span>;
-    // FIX: store the preview under its own key, NOT "tripDetails"
+    if (avBox) avBox.innerHTML = `<span style="background:#0F5257">${getInitials(orgName)}</span>`;
     sessionStorage.setItem(JOIN_PREVIEW_KEY, JSON.stringify(trip));
     const myEmail = getCurrentUserEmail();
     if (trip.ownerEmail && myEmail && trip.ownerEmail.toLowerCase() === myEmail.toLowerCase()) {
@@ -975,9 +997,7 @@ if (joinTripNameEl) {
         note.style.display = "block";
       }
     }
-  } else if (code) {
-    joinTripNameEl.textContent = code.replace(/-/g, " ").replace("7Kx2", "").trim() || "Trip";
-  }
+  })();
 }
 const notifList = document.getElementById("notifList");
 if (notifList) {
@@ -1021,11 +1041,11 @@ if (notifList) {
         <div class="alert-top">
           <div class="alert-avatar" style="background:${a.color}">${a.initials}</div>
           <div class="alert-text"><h3>${a.title}</h3><p>${a.sub}</p></div>
-          <div class="alert-meta"><span>${a.time}</span>${a.unread ? <span class="dot"></span> : ""}</div>
+          <div class="alert-meta"><span>${a.time}</span>${a.unread ? `<span class="dot"></span>` : ""}</div>
         </div>
-        ${a.type === "request" && !a.decided && canDecide ? <div class="alert-actions"><button class="btn-approve" data-approve="${a.id}">Approve</button><button class="btn-decline" data-decline="${a.id}">Decline</button></div> : ""}
-        ${a.type === "request" && !a.decided && !canDecide ? <p style="margin-top:12px;color:#6b7280">Waiting for creator to approve</p> : ""}
-        ${a.decided ? <p style="margin-top:12px;font-weight:700;color:#0F5257">You ${a.decided} this request</p> : ""}
+        ${a.type === "request" && !a.decided && canDecide ? `<div class="alert-actions"><button class="btn-approve" data-approve="${a.id}">Approve</button><button class="btn-decline" data-decline="${a.id}">Decline</button></div>` : ""}
+        ${a.type === "request" && !a.decided && !canDecide ? `<p style="margin-top:12px;color:#6b7280">Waiting for creator to approve</p>` : ""}
+        ${a.decided ? `<p style="margin-top:12px;font-weight:700;color:#0F5257">You ${a.decided} this request</p>` : ""}
       </div>
     `;
     }).join("");
@@ -1046,9 +1066,8 @@ if (notifList) {
   function renderDetail() {
     if (!detailEl) return;
     const item = alerts.find(x => x.id === selectedId);
-    // FIX: never show a request's details to someone who isn't the creator
     if (!item || (item.type === "request" && !isCurrentUserOwnerOfAlert(item))) {
-      detailEl.innerHTML = <p class="detail-empty">Select an alert to see details</p>;
+      detailEl.innerHTML = `<p class="detail-empty">Select an alert to see details</p>`;
       return;
     }
     if (item.type === "request") {
@@ -1060,9 +1079,9 @@ if (notifList) {
           <div class="alert-avatar" style="background:${item.color}">${item.initials}</div>
           <div><h3>${item.name}</h3><p>${item.email || "Via invite link"}</p></div>
         </div>
-        ${!item.decided && canDecide ? <div class="alert-actions"><button class="btn-approve" data-approve="${item.id}">Approve</button><button class="btn-decline" data-decline="${item.id}">Decline</button></div> : ""}
-        ${!item.decided && !canDecide ? <p style="margin-top:12px;color:#6b7280">Only the creator can approve this.</p> : ""}
-        ${item.decided ? <div class="detail-status">You ${item.decided} ${item.name}</div> : ""}
+        ${!item.decided && canDecide ? `<div class="alert-actions"><button class="btn-approve" data-approve="${item.id}">Approve</button><button class="btn-decline" data-decline="${item.id}">Decline</button></div>` : ""}
+        ${!item.decided && !canDecide ? `<p style="margin-top:12px;color:#6b7280">Only the creator can approve this.</p>` : ""}
+        ${item.decided ? `<div class="detail-status">You ${item.decided} ${item.name}</div>` : ""}
       `;
       detailEl.querySelectorAll("[data-approve]").forEach(b => b.addEventListener("click", () => decide(b.dataset.approve, "approved")));
       detailEl.querySelectorAll("[data-decline]").forEach(b => b.addEventListener("click", () => decide(b.dataset.decline, "declined")));
@@ -1096,7 +1115,6 @@ if (notifList) {
     });
   });
   alerts = seedAlerts();
-  // FIX: only auto-select an alert the current user is actually allowed to see
   const firstVisible = alerts.find(a => a.type !== "request" || isCurrentUserOwnerOfAlert(a));
   if (firstVisible && !selectedId) selectedId = firstVisible.id;
   renderAlerts();
@@ -1132,7 +1150,7 @@ if (profileNameEl) {
   const votesEl = document.getElementById("votesCount");
   if (votesEl) votesEl.textContent = votes;
   if (getToken()) {
-    fetch(API + "/users/me", { headers: { Authorization: Bearer ${getToken()} } })
+    fetch(API + "/users/me", { headers: { Authorization: `Bearer ${getToken()}` } })
       .then(r => r.json())
       .then(d => {
         const u = d.data || d;
@@ -1220,8 +1238,6 @@ if (dashNameEl) {
   const todayOnly = new Date();
   todayOnly.setHours(0, 0, 0, 0);
   const myEmailLower = getCurrentUserEmail().toLowerCase();
-  // FIX: a trip with an owner must match the logged-in email exactly.
-  // Only legacy trips with no owner at all are treated as the user's own.
   function isOwnTrip(t) {
     if (!t) return false;
     const owner = (t.ownerEmail || "").toLowerCase();
@@ -1262,6 +1278,17 @@ if (dashNameEl) {
       ownerEmail: savedTripOwn.ownerEmail || "",
       ownerName: savedTripOwn.ownerName || ""
     };
+  } else if (trips.length > 0) {
+    const newest = trips[0];
+    first = {
+      name: newest.name || newest.tripName || "",
+      destination: newest.destination || "",
+      departureDate: toDateInputValue(newest.departureDate || newest.startDate || ""),
+      returnDate: toDateInputValue(newest.returnDate || newest.endDate || ""),
+      status: newest.status || "Planning",
+      ownerEmail: newest.ownerEmail || "",
+      ownerName: newest.ownerName || ""
+    };
   } else {
     first = upcoming || sortedTrips[0] || null;
   }
@@ -1289,8 +1316,6 @@ if (dashNameEl) {
     if (membersEl) membersEl.innerHTML = '<span style="background:#0F5257">' + (localStorage.getItem("tripboard_initials") || "AM") + '</span>';
     const daysEl = document.getElementById("daysToGo");
     const daysLabel = document.getElementById("daysLabel");
-    // FIX: count down to DEPARTURE, switch to "days left" during the trip,
-    // and show "trip completed" afterwards instead of a misleading 0
     if (daysEl) {
       const startVal = first.departureDate || first.startDate || "";
       const endVal = first.returnDate || first.endDate || "";
@@ -1298,17 +1323,23 @@ if (dashNameEl) {
       const untilEnd = getDaysUntil(endVal);
       let value = "–";
       let label = "dates not set";
-      if (untilStart !== null) {
+      if (untilStart !== null && untilEnd !== null) {
         if (untilStart > 0) {
           value = untilStart;
           label = untilStart === 1 ? "day to go" : "days to go";
-        } else if (untilEnd !== null && untilEnd >= 0) {
+        } else if (untilStart === 0) {
           value = untilEnd;
-          label = untilStart === 0 ? "departs today" : "days left on trip";
+          label = untilEnd === 1 ? "day left" : "days left";
+        } else if (untilEnd >= 0) {
+          value = untilEnd;
+          label = "days left on trip";
         } else {
           value = "–";
           label = "trip completed";
         }
+      } else if (untilEnd !== null) {
+        value = untilEnd < 0 ? "–" : untilEnd;
+        label = untilEnd < 0 ? "trip completed" : "days left";
       }
       daysEl.textContent = value;
       if (daysLabel) daysLabel.textContent = label;

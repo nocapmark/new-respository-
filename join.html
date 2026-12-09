@@ -6,6 +6,13 @@
     <title>Join a Trip | TripBoard</title>
     <link rel="stylesheet" href="../css/Tripboard.css">
     <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
+<script>
+  if (!localStorage.getItem("tripboard_token")) {
+    var q = new URLSearchParams(window.location.search);
+    localStorage.setItem("tripboard_redirect_after_login", "join.html?trip=" + (q.get("trip") || "") + "&id=" + (q.get("id") || ""));
+    window.location.href = "signup.html";
+  }
+</script>
 </head>
 <body class="page-join">
     

@@ -36,14 +36,48 @@ function getInitials(fullName) {
   return parts[0].charAt(0).toUpperCase() + parts[parts.length - 1].charAt(0).toUpperCase();
 }
 
-function fmtShort(v) {
+function parseDateSafe(v) {
+  if (!v) return null;
+  if (v instanceof Date) return isNaN(v.getTime()) ? null : v;
+  if (typeof v === "number") {
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  let s = String(v).trim();
+  if (!s || s === "Invalid Date" || s === "Invalid date") return null;
+  const m = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (m) {
+    const d = new Date(m[1] + "-" + m[2] + "-" + m[3] + "T00:00:00");
+    return isNaN(d.getTime()) ? null : d;
+  }
+  const d2 = new Date(s);
+  return isNaN(d2.getTime()) ? null : d2;
+}
+
+function toDateInputValue(v) {
   if (!v) return "";
-  return new Date(v + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  let s = String(v).trim();
+  if (s === "Invalid Date" || s === "Invalid date") return "";
+  const m = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return m[1] + "-" + m[2] + "-" + m[3];
+  const d = parseDateSafe(v);
+  if (!d) return "";
+  const y = d.getFullYear();
+  const mo = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return y + "-" + mo + "-" + day;
+}
+
+function fmtShort(v) {
+  const d = parseDateSafe(v);
+  if (!d) return "";
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
 
 function fmtFull(v) {
-  if (!v) return "";
-  return new Date(v + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const d = parseDateSafe(v);
+  if (!d) return "";
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
 async function apiFetch(path, options = {}) {
@@ -108,6 +142,7 @@ if (notifBtn) {
 const newTripBtn = document.getElementById("newTripBtn");
 if (newTripBtn) {
   newTripBtn.addEventListener("click", function () {
+    localStorage.removeItem("currentTripId");
     window.location.href = "Create-trips.html";
   });
 }
@@ -182,7 +217,6 @@ if (authForm) {
     const nameInput = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
-
     if (!email || !password) {
       showError("Fill in your email and password first.");
       return;
@@ -191,11 +225,9 @@ if (authForm) {
       showError("What's your full name?");
       return;
     }
-
     const oldText = submitBtn.textContent;
     submitBtn.textContent = "One sec...";
     submitBtn.disabled = true;
-
     try {
       let url = "";
       let body = {};
@@ -206,7 +238,6 @@ if (authForm) {
         url = API + "/auth/register";
         body = { name: nameInput, email: email, password: password };
       }
-
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 60000);
       const res = await fetch(url, {
@@ -217,12 +248,10 @@ if (authForm) {
       });
       clearTimeout(timeout);
       const data = await res.json().catch(() => ({}));
-
       if (!res.ok) {
         showError(data.message || "Hmm, that didn't work. Try again.");
         return;
       }
-
       const newToken = data.data?.token || data.data?.accessToken || data.token;
       let userName = nameInput;
       if (isLogin) {
@@ -273,16 +302,18 @@ if (tripsGrid) {
   function normaliseTrip(t, idx) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const retDate = (t.returnDate || t.endDate) ? new Date(t.returnDate || t.endDate) : today;
+    const retDate = parseDateSafe(t.returnDate || t.endDate) || today;
     let tab = "upcoming";
     if (retDate < today) tab = "past";
     if (t.status === "Invited") tab = "invites";
+    const dep = toDateInputValue(t.departureDate || t.startDate);
+    const ret = toDateInputValue(t.returnDate || t.endDate);
     return {
       id: t.id || Date.now() + idx,
       name: t.name || t.tripName || "Untitled trip",
       destination: t.destination || "",
-      departureDate: t.departureDate || t.startDate || "",
-      returnDate: t.returnDate || t.endDate || "",
+      departureDate: dep,
+      returnDate: ret,
       status: t.status || "Planning",
       members: [localStorage.getItem("tripboard_initials") || "AM"],
       tab: tab,
@@ -297,7 +328,8 @@ if (tripsGrid) {
     if (emptyMsg) emptyMsg.textContent = list.length === 0 ? "No trips here yet." : "";
     let html = list.map(t => {
       const membersHtml = t.members.map((m, i) => `<span style="background:${colors[i % colors.length]}">${m}</span>`).join("");
-      return `<div class="trip-card ${t.dark ? "dark" : ""}" onclick="openTrip('${t.id}')"><div class="trip-card-top"><span class="trip-pill">${t.status}</span><div class="trip-members">${membersHtml}</div></div><h3>${t.name}</h3><small>${fmtShort(t.departureDate)} - ${fmtFull(t.returnDate)} · ${t.destination}</small></div>`;
+      const dateText = (t.departureDate && t.returnDate) ? fmtShort(t.departureDate) + " - " + fmtFull(t.returnDate) + (t.destination ? " · " + t.destination : "") : (t.destination || "");
+      return `<div class="trip-card ${t.dark ? "dark" : ""}" onclick="openTrip('${t.id}')"><div class="trip-card-top"><span class="trip-pill">${t.status}</span><div class="trip-members">${membersHtml}</div></div><h3>${t.name}</h3><small>${dateText}</small></div>`;
     }).join("");
     html += `<div class="trip-card trip-add" onclick="goNewTrip()"><b>+</b><span>Start a new trip</span></div>`;
     tripsGrid.innerHTML = html;
@@ -305,10 +337,11 @@ if (tripsGrid) {
 
   window.openTrip = function (id) {
     localStorage.setItem("currentTripId", id);
-    window.location.href = "Create-trips.html?id=" + id;
+    window.location.href = "Create-trips.html?id=" + encodeURIComponent(id);
   };
 
   window.goNewTrip = function () {
+    localStorage.removeItem("currentTripId");
     window.location.href = "Create-trips.html";
   };
 
@@ -337,7 +370,7 @@ if (tripsGrid) {
       const data = await res.json();
       const trips = data.data || [];
       if (trips.length > 0) {
-        const localOnly = scopedGetJson("tripboard_trips", []).filter(l => !trips.some(a => a.name === l.name));
+        const localOnly = scopedGetJson("tripboard_trips", []).filter(l => !trips.some(a => String(a.id) === String(l.id) || a.name === l.name));
         allTrips = [...trips, ...localOnly].map((t, i) => normaliseTrip(t, i));
         renderTrips();
       }
@@ -370,6 +403,9 @@ if (tripForm) {
   const coverUploadText = document.getElementById("coverUploadText");
   const previewName = document.getElementById("previewTripName");
   const previewDetails = document.getElementById("previewTripDetails");
+  const submitTripBtn = tripForm.querySelector("button[type='submit']");
+  const pageHead = document.querySelector(".new-trip-head h1");
+  let editingTripId = null;
 
   function updatePreview() {
     const name = tripNameInput.value || "Cape Town Escape";
@@ -379,13 +415,63 @@ if (tripForm) {
       if (startDateInput.value && endDateInput.value) {
         const s = fmtShort(startDateInput.value);
         const e = fmtFull(endDateInput.value);
-        const sDay = s.split(" ")[0];
-        const eDay = e.split(" ")[0];
-        const eRest = e.split(" ").slice(1).join(" ");
-        previewDetails.textContent = sDay + "-" + eDay + " " + eRest + " · " + dest;
+        if (s && e) {
+          const sDay = s.split(" ")[0];
+          const eDay = e.split(" ")[0];
+          const eRest = e.split(" ").slice(1).join(" ");
+          previewDetails.textContent = sDay + "-" + eDay + " " + eRest + " · " + dest;
+        } else {
+          previewDetails.textContent = dest;
+        }
       } else {
         previewDetails.textContent = "12-17 Mar 2027 · " + dest;
       }
+    }
+  }
+
+  function fillTripForm(t) {
+    if (!t) return;
+    editingTripId = t.id;
+    if (tripNameInput) tripNameInput.value = t.name || t.tripName || "";
+    if (destinationInput) destinationInput.value = t.destination || "";
+    const startRaw = t.departureDate || t.startDate || t.start_date || "";
+    const endRaw = t.returnDate || t.endDate || t.end_date || "";
+    if (startDateInput) startDateInput.value = toDateInputValue(startRaw);
+    if (endDateInput) endDateInput.value = toDateInputValue(endRaw);
+    if (notesInput) notesInput.value = t.description || t.notes || "";
+    if (pageHead) pageHead.textContent = "Edit trip";
+    if (submitTripBtn) submitTripBtn.textContent = "Save changes";
+    updatePreview();
+  }
+
+  async function loadExistingTrip() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id") || localStorage.getItem("currentTripId");
+    if (!id) return;
+    let found = null;
+    try {
+      const localList = scopedGetJson("tripboard_trips", []);
+      found = localList.find(x => String(x.id) === String(id));
+      if (!found) {
+        const sess = JSON.parse(sessionStorage.getItem("tripDetails") || "null");
+        if (sess && String(sess.id) === String(id)) found = sess;
+      }
+      if (!found) {
+        const created = JSON.parse(sessionStorage.getItem("createdTrip") || "null");
+        if (created && String(created.id) === String(id)) found = created;
+      }
+    } catch (err) {}
+    if (found) {
+      fillTripForm(found);
+      return;
+    }
+    if (getToken()) {
+      try {
+        const res = await fetch(API + "/trips/" + encodeURIComponent(id), { headers: { Authorization: `Bearer ${getToken()}` } });
+        const data = await res.json();
+        const t = data.data || data;
+        if (t && (t.name || t.tripName)) fillTripForm(t);
+      } catch (err) {}
     }
   }
 
@@ -395,7 +481,18 @@ if (tripForm) {
   if (endDateInput) endDateInput.addEventListener("input", updatePreview);
   if (startDateInput && endDateInput) {
     startDateInput.addEventListener("change", function () {
-      endDateInput.min = startDateInput.value;
+      endDateInput.removeAttribute("min");
+      const errEl = document.getElementById("tripFormError");
+      if (errEl) errEl.style.display = "none";
+      if (endDateInput.value && startDateInput.value && endDateInput.value < startDateInput.value) {
+        endDateInput.value = "";
+      }
+      updatePreview();
+    });
+    endDateInput.addEventListener("change", function () {
+      const errEl = document.getElementById("tripFormError");
+      if (errEl) errEl.style.display = "none";
+      updatePreview();
     });
   }
   if (coverInput && coverPreview) {
@@ -419,7 +516,17 @@ if (tripForm) {
       tripForm.reportValidity();
       return;
     }
-    if (endDateInput.value < startDateInput.value) {
+    const start = parseDateSafe(startDateInput.value);
+    const end = parseDateSafe(endDateInput.value);
+    if (!start || !end) {
+      const errEl = document.getElementById("tripFormError");
+      if (errEl) {
+        errEl.textContent = "Please pick a valid start and end date.";
+        errEl.style.display = "block";
+      }
+      return;
+    }
+    if (end < start) {
       const errEl = document.getElementById("tripFormError");
       if (errEl) {
         errEl.textContent = "End date can't be before start date.";
@@ -430,8 +537,8 @@ if (tripForm) {
     const tripData = {
       name: tripNameInput.value,
       destination: destinationInput.value,
-      departureDate: startDateInput.value,
-      returnDate: endDateInput.value,
+      departureDate: toDateInputValue(startDateInput.value),
+      returnDate: toDateInputValue(endDateInput.value),
       description: notesInput ? notesInput.value : "",
       status: "Planning"
     };
@@ -442,6 +549,32 @@ if (tripForm) {
       endDate: tripData.returnDate,
       notes: tripData.description
     }));
+    if (editingTripId) {
+      const oldTrips = scopedGetJson("tripboard_trips", []);
+      const idx = oldTrips.findIndex(t => String(t.id) === String(editingTripId));
+      const updated = { ...(oldTrips[idx] || {}), ...tripData, id: editingTripId };
+      if (idx >= 0) oldTrips[idx] = updated;
+      else oldTrips.unshift(updated);
+      scopedSet("tripboard_trips", JSON.stringify(oldTrips));
+      sessionStorage.setItem("createdTrip", JSON.stringify(updated));
+      localStorage.setItem("currentTripId", editingTripId);
+      if (getToken()) {
+        try {
+          await apiFetch("/trips/" + encodeURIComponent(editingTripId), {
+            method: "PUT",
+            body: JSON.stringify({
+              name: tripData.name,
+              destination: tripData.destination,
+              departureDate: tripData.departureDate,
+              returnDate: tripData.returnDate,
+              description: tripData.description
+            })
+          });
+        } catch (err) {}
+      }
+      window.location.href = "dashboard.html";
+      return;
+    }
     if (!getToken()) {
       window.location.href = "invitelink.html";
       return;
@@ -470,6 +603,7 @@ if (tripForm) {
       window.location.href = "dashboard.html";
     });
   }
+  loadExistingTrip();
   updatePreview();
 }
 
@@ -483,7 +617,6 @@ if (inviteLinkEl) {
   const membersBox = document.getElementById("membersCanInvite");
   const membersText = document.getElementById("membersInviteText");
   const approvalText = document.getElementById("approvalText");
-
   if (savedTrip) {
     const nameEl = document.getElementById("invitePreviewName");
     const detEl = document.getElementById("invitePreviewDetails");
@@ -491,7 +624,7 @@ if (inviteLinkEl) {
     if (detEl && savedTrip.startDate && savedTrip.endDate) {
       const s = fmtShort(savedTrip.startDate);
       const e = fmtFull(savedTrip.endDate);
-      detEl.textContent = s.split(" ")[0] + "-" + e.split(" ")[0] + " " + e.split(" ").slice(1).join(" ") + " · " + savedTrip.destination;
+      if (s && e) detEl.textContent = s.split(" ")[0] + "-" + e.split(" ")[0] + " " + e.split(" ").slice(1).join(" ") + " · " + savedTrip.destination;
     }
     if (savedTrip.tripName) {
       const slug = savedTrip.tripName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -566,17 +699,15 @@ if (budgetForm) {
   const previewName = document.getElementById("budgetPreviewName");
   const previewDetails = document.getElementById("budgetPreviewDetails");
   const coverPreview = document.getElementById("budgetCoverPreview");
-
   const savedTrip = JSON.parse(sessionStorage.getItem("tripDetails") || "null");
   const savedCover = sessionStorage.getItem("tripCoverPhoto");
   const savedBudget = JSON.parse(sessionStorage.getItem("budgetDetails") || "null");
-
   if (savedTrip) {
     if (previewName) previewName.textContent = savedTrip.tripName || "Your trip name";
     if (previewDetails && savedTrip.startDate && savedTrip.endDate) {
       const s = fmtShort(savedTrip.startDate);
       const e = fmtFull(savedTrip.endDate);
-      previewDetails.textContent = s.split(" ")[0] + "-" + e.split(" ")[0] + " " + e.split(" ").slice(1).join(" ") + " · " + savedTrip.destination;
+      if (s && e) previewDetails.textContent = s.split(" ")[0] + "-" + e.split(" ")[0] + " " + e.split(" ").slice(1).join(" ") + " · " + savedTrip.destination;
     }
   }
   if (savedCover && coverPreview) {
@@ -588,7 +719,6 @@ if (budgetForm) {
     if (tripBudgetInput) tripBudgetInput.value = savedBudget.targetBudget || "";
     if (travellersInput) travellersInput.value = savedBudget.travellers || 5;
   }
-
   function updateBudget() {
     const budget = Number(tripBudgetInput?.value) || 0;
     const travellers = Number(travellersInput?.value) || 1;
@@ -598,7 +728,6 @@ if (budgetForm) {
       previewPerPerson.textContent = selected === "equal" ? "₦" + Math.round(budget / travellers).toLocaleString("en-NG") : "—";
     }
   }
-
   document.querySelectorAll('input[name="splitType"]').forEach(r => {
     r.addEventListener("change", function () {
       document.querySelectorAll(".split-option").forEach(o => o.classList.remove("active"));
@@ -607,11 +736,9 @@ if (budgetForm) {
       updateBudget();
     });
   });
-
   if (tripBudgetInput) tripBudgetInput.addEventListener("input", updateBudget);
   if (travellersInput) travellersInput.addEventListener("input", updateBudget);
   updateBudget();
-
   budgetForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     if (!budgetForm.checkValidity()) {
@@ -629,8 +756,8 @@ if (budgetForm) {
       id: tripId || Date.now(),
       name: savedTrip?.tripName || "New trip",
       destination: savedTrip?.destination || "",
-      departureDate: savedTrip?.startDate || "",
-      returnDate: savedTrip?.endDate || "",
+      departureDate: toDateInputValue(savedTrip?.startDate || ""),
+      returnDate: toDateInputValue(savedTrip?.endDate || ""),
       description: savedTrip?.notes || "",
       status: "Planning",
       budget: budgetData.targetBudget,
@@ -656,7 +783,6 @@ if (budgetForm) {
     } catch (err) {}
     window.location.href = "dashboard.html";
   });
-
   const budgetBack = document.getElementById("budgetBackBtn");
   if (budgetBack) {
     budgetBack.addEventListener("click", function () {
@@ -676,7 +802,8 @@ function randomAlertColor() {
 }
 function addJoinRequest(name, email) {
   const tripName = JSON.parse(sessionStorage.getItem("tripDetails") || "null")?.tripName || "Cape Town Escape";
-  const alerts = scopedGetJson("tripboard_alerts", []);
+  let alerts = [];
+  try { alerts = JSON.parse(localStorage.getItem("tripboard_alerts") || "[]"); } catch (err) { alerts = []; }
   const already = alerts.some(a => a.type === "request" && a.name === name && !a.decided);
   if (already) return;
   alerts.unshift({
@@ -693,7 +820,7 @@ function addJoinRequest(name, email) {
     detailTitle: name + " wants to join",
     detailSub: "Via invite link, just now"
   });
-  scopedSet("tripboard_alerts", JSON.stringify(alerts));
+  localStorage.setItem("tripboard_alerts", JSON.stringify(alerts));
 }
 
 const joinForm = document.getElementById("joinTripForm");
@@ -728,7 +855,7 @@ if (joinTripNameEl) {
     if (d && (trip.startDate || trip.departureDate) && (trip.endDate || trip.returnDate)) {
       const s = fmtShort(trip.startDate || trip.departureDate);
       const e = fmtFull(trip.endDate || trip.returnDate);
-      d.textContent = s.split(" ")[0] + "-" + e.split(" ")[0] + " " + e.split(" ").slice(1).join(" ") + " · " + (trip.destination || "");
+      if (s && e) d.textContent = s.split(" ")[0] + "-" + e.split(" ")[0] + " " + e.split(" ").slice(1).join(" ") + " · " + (trip.destination || "");
     }
     const desc = document.getElementById("joinTripDescription");
     if (desc) desc.textContent = "Ask to join " + (trip.tripName || trip.name || "this trip") + ". The organiser reviews every request.";
@@ -754,15 +881,12 @@ if (notifList) {
   let currentFilter = "all";
   let selectedId = null;
   let alerts = [];
-
   function seedAlerts() {
-    return scopedGetJson("tripboard_alerts", []);
+    try { return JSON.parse(localStorage.getItem("tripboard_alerts") || "[]"); } catch (e) { return []; }
   }
-
   function saveAlerts() {
-    scopedSet("tripboard_alerts", JSON.stringify(alerts));
+    localStorage.setItem("tripboard_alerts", JSON.stringify(alerts));
   }
-
   function renderAlerts() {
     const justRequested = sessionStorage.getItem("tripboard_just_requested");
     if (justRequested) {
@@ -806,7 +930,6 @@ if (notifList) {
     notifList.querySelectorAll("[data-approve]").forEach(btn => btn.addEventListener("click", function (e) { e.stopPropagation(); decide(btn.dataset.approve, "approved"); }));
     notifList.querySelectorAll("[data-decline]").forEach(btn => btn.addEventListener("click", function (e) { e.stopPropagation(); decide(btn.dataset.decline, "declined"); }));
   }
-
   function renderDetail() {
     if (!detailEl) return;
     const item = alerts.find(x => x.id === selectedId);
@@ -837,7 +960,6 @@ if (notifList) {
       `;
     }
   }
-
   function decide(id, action) {
     const item = alerts.find(x => x.id === id);
     if (!item) return;
@@ -847,7 +969,6 @@ if (notifList) {
     renderAlerts();
     renderDetail();
   }
-
   document.querySelectorAll("#alertTabs button").forEach(btn => {
     btn.addEventListener("click", function () {
       document.querySelectorAll("#alertTabs button").forEach(b => b.classList.remove("active"));
@@ -856,7 +977,6 @@ if (notifList) {
       renderAlerts();
     });
   });
-
   alerts = seedAlerts();
   if (alerts.length > 0 && !selectedId) selectedId = alerts[0].id;
   renderAlerts();
@@ -869,7 +989,6 @@ if (profileNameEl) {
   const savedUser = JSON.parse(localStorage.getItem("tripboard_user") || "{}");
   const savedEmail = savedUser.email || "your@email.com";
   const initials = localStorage.getItem("tripboard_initials") || getInitials(savedName);
-
   profileNameEl.textContent = savedName;
   const emailEl = document.getElementById("profileEmail");
   if (emailEl) emailEl.textContent = savedEmail;
@@ -879,23 +998,20 @@ if (profileNameEl) {
   if (accName) accName.textContent = savedName;
   const accEmail = document.getElementById("accountEmail");
   if (accEmail) accEmail.textContent = savedEmail;
-
   const trips = scopedGetJson("tripboard_trips", []);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const organising = trips.filter(t => {
-    const ret = (t.returnDate || t.endDate) ? new Date(t.returnDate || t.endDate) : today;
+    const ret = parseDateSafe(t.returnDate || t.endDate) || today;
     return ret >= today;
   }).length;
   const tripsEl = document.getElementById("tripsCount");
   if (tripsEl) tripsEl.textContent = trips.length;
   const orgEl = document.getElementById("organisingCount");
   if (orgEl) orgEl.textContent = organising;
-
   const votes = Number(localStorage.getItem("tripboard_votes") || 0);
   const votesEl = document.getElementById("votesCount");
   if (votesEl) votesEl.textContent = votes;
-
   if (getToken()) {
     fetch(API + "/users/me", { headers: { Authorization: `Bearer ${getToken()}` } })
       .then(r => r.json())
@@ -916,7 +1032,6 @@ if (profileNameEl) {
       })
       .catch(() => {});
   }
-
   const editBtn = document.getElementById("editProfileBtn");
   if (editBtn) {
     editBtn.addEventListener("click", function () {
@@ -937,7 +1052,6 @@ if (profileNameEl) {
       }
     });
   }
-
   ["notifJoin", "notifVotes", "notifCosts", "notifDigest"].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -947,7 +1061,6 @@ if (profileNameEl) {
       localStorage.setItem("tripboard_" + id, el.checked);
     });
   });
-
   const logoutBtn = document.getElementById("logoutBtn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", function () {
@@ -974,7 +1087,20 @@ if (dashNameEl) {
   }
   const trips = scopedGetJson("tripboard_trips", []);
   const savedTrip = JSON.parse(sessionStorage.getItem("tripDetails") || "null");
-  const first = trips[0] || (savedTrip ? { name: savedTrip.tripName, destination: savedTrip.destination, departureDate: savedTrip.startDate, returnDate: savedTrip.endDate, status: "Planning" } : null);
+  const todayOnly = new Date();
+  todayOnly.setHours(0, 0, 0, 0);
+  const sortedTrips = [...trips].sort((a, b) => {
+    const da = parseDateSafe(a.departureDate || a.startDate);
+    const db = parseDateSafe(b.departureDate || b.startDate);
+    if (!da) return 1;
+    if (!db) return -1;
+    return da - db;
+  });
+  const upcoming = sortedTrips.find(t => {
+    const d = parseDateSafe(t.departureDate || t.startDate);
+    return d && d >= todayOnly;
+  });
+  const first = upcoming || sortedTrips[0] || (savedTrip ? { name: savedTrip.tripName, destination: savedTrip.destination, departureDate: savedTrip.startDate, returnDate: savedTrip.endDate, status: "Planning" } : null);
   const featured = document.getElementById("featuredTrip");
   if (!first) {
     if (featured) {
@@ -990,7 +1116,8 @@ if (dashNameEl) {
     if (statusEl) statusEl.textContent = first.status || "Planning";
     const metaEl = document.getElementById("featuredMeta");
     if (metaEl) {
-      if (first.departureDate && first.returnDate) metaEl.textContent = fmtShort(first.departureDate) + " - " + fmtFull(first.returnDate) + " · " + (first.destination || "");
+      const dText = (first.departureDate && first.returnDate) ? fmtShort(first.departureDate) + " - " + fmtFull(first.returnDate) : "";
+      if (dText) metaEl.textContent = dText + (first.destination ? " · " + first.destination : "");
       else if (first.destination) metaEl.textContent = first.destination;
       else metaEl.textContent = "";
     }
@@ -999,7 +1126,9 @@ if (dashNameEl) {
     const daysEl = document.getElementById("daysToGo");
     const daysLabel = document.getElementById("daysLabel");
     if (daysEl && first.departureDate) {
-      const diff = Math.ceil((new Date(first.departureDate) - new Date()) / 86400000);
+      const dep = parseDateSafe(first.departureDate);
+      const depOnly = dep ? new Date(dep.getFullYear(), dep.getMonth(), dep.getDate()) : null;
+      const diff = depOnly ? Math.round((depOnly - todayOnly) / 86400000) : 0;
       daysEl.textContent = diff > 0 ? diff : 0;
       if (daysLabel) daysLabel.textContent = "days to go";
     } else {
@@ -1023,7 +1152,7 @@ if (dashNameEl) {
   }
   const attentionList = document.getElementById("attentionList");
   const attentionEmpty = document.getElementById("attentionEmpty");
-  const alerts = scopedGetJson("tripboard_alerts", []);
+  const alerts = JSON.parse(localStorage.getItem("tripboard_alerts") || "[]");
   const pending = alerts.filter(a => a.type === "request" && !a.decided);
   if (attentionList) {
     if (pending.length === 0) {
@@ -1044,7 +1173,10 @@ if (dashNameEl) {
       if (tripsEmpty) tripsEmpty.style.display = "block";
     } else {
       if (tripsEmpty) tripsEmpty.style.display = "none";
-      miniTrips.innerHTML = trips.slice(0, 3).map(t => '<a class="mini-trip" href="Create-trips.html"><div class="mini-top"><span class="mini-pill">' + (t.status || "Planning") + '</span><div class="trip-members"><span style="background:#0F5257">' + (localStorage.getItem("tripboard_initials") || "AM") + '</span></div></div><h3>' + (t.name || t.tripName || "") + '</h3><p>' + (t.departureDate ? fmtShort(t.departureDate) + " - " + fmtFull(t.returnDate) : "") + (t.destination ? " · " + t.destination : "") + '</p></a>').join("");
+      miniTrips.innerHTML = trips.slice(0, 3).map(t => {
+        const dText = (t.departureDate || t.startDate) ? fmtShort(t.departureDate || t.startDate) + " - " + fmtFull(t.returnDate || t.endDate) : "";
+        return '<a class="mini-trip" href="Create-trips.html?id=' + encodeURIComponent(t.id || "") + '" onclick="localStorage.setItem(\'currentTripId\', \'' + (t.id || "") + '\')"><div class="mini-top"><span class="mini-pill">' + (t.status || "Planning") + '</span><div class="trip-members"><span style="background:#0F5257">' + (localStorage.getItem("tripboard_initials") || "AM") + '</span></div></div><h3>' + (t.name || t.tripName || "") + '</h3><p>' + dText + (t.destination ? " · " + t.destination : "") + '</p></a>';
+      }).join("");
     }
   }
 }

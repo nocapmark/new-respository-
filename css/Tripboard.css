@@ -478,51 +478,52 @@ li.active a{
 }
 .invite-page-layout{
     display:flex;
-    gap:24px;
+    gap:20px;
     width:100%;
     min-width:0;
     align-items:flex-start;
 }
 .invite-content{
-    flex:1.1;
+    flex:1.15;
     min-width:0;
     background:#fff;
-    padding:26px;
-    border-radius:20px;
+    padding:20px;
+    border-radius:18px;
     border:1px solid #eee;
     display:flex;
     flex-direction:column;
-    gap:18px;
+    gap:14px;
 }
 .invite-description{
     color:#5a6a6a;
-    font-size:16px;
+    font-size:15px;
+    line-height:1.5;
     margin:0;
 }
 .invite-link-card{
     background:#f1ead9;
-    border-radius:14px;
-    padding:12px;
+    border-radius:12px;
+    padding:8px 8px 8px 14px;
     min-width:0;
     overflow:hidden;
 }
 .invite-link{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:8px;
     min-width:0;
     width:100%;
 }
 .invite-url{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:8px;
     flex:1;
     min-width:0;
 }
 .invite-url span{
-    font-weight:700;
-    font-size:15px;
+    font-weight:600;
+    font-size:14px;
     color:#14282B;
     overflow:hidden;
     text-overflow:ellipsis;
@@ -534,9 +535,10 @@ li.active a{
     background:#C2410C;
     color:#fff;
     border:none;
-    padding:10px 18px;
-    border-radius:12px;
+    padding:9px 14px;
+    border-radius:10px;
     font-weight:700;
+    font-size:14px;
     cursor:pointer;
     flex-shrink:0;
     white-space:nowrap;
@@ -546,11 +548,11 @@ li.active a{
     background:#fff;
     border:1.5px solid #0F5257;
     color:#0F5257;
-    padding:14px;
-    border-radius:14px;
+    padding:12px;
+    border-radius:12px;
     font-weight:700;
     cursor:pointer;
-    font-size:15px;
+    font-size:14px;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -560,10 +562,10 @@ li.active a{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:16px;
+    gap:14px;
     border:1px solid #eee;
-    border-radius:16px;
-    padding:16px;
+    border-radius:14px;
+    padding:13px 14px;
     min-width:0;
 }
 .setting-text{
@@ -571,20 +573,21 @@ li.active a{
     min-width:0;
 }
 .setting-text h3{
-    font-size:16px;
+    font-size:15px;
     color:#14282B;
     margin:0;
 }
 .setting-text p{
-    margin:4px 0 0;
+    margin:3px 0 0;
     color:#7a7a7a;
-    font-size:14px;
+    font-size:13px;
+    line-height:1.4;
 }
 .toggle-switch{
     position:relative;
     display:inline-block;
-    width:54px;
-    height:30px;
+    width:46px;
+    height:26px;
     flex-shrink:0;
 }
 .toggle-switch input{
@@ -606,8 +609,8 @@ li.active a{
 .toggle-slider:before{
     position:absolute;
     content:"";
-    height:24px;
-    width:24px;
+    height:20px;
+    width:20px;
     left:3px;
     bottom:3px;
     background:#fff;
@@ -618,32 +621,32 @@ li.active a{
     background:#0F5257;
 }
 .toggle-switch input:checked + .toggle-slider:before{
-    transform:translateX(24px);
+    transform:translateX(20px);
 }
 .form-buttons{
     display:flex;
-    gap:12px;
-    margin-top:4px;
+    gap:10px;
+    margin-top:2px;
 }
 .trip-preview-card{
-    flex:0.9;
+    flex:0.85;
     min-width:0;
     background:#fff;
     border:1px solid #eee;
-    border-radius:20px;
-    padding:22px;
+    border-radius:18px;
+    padding:18px;
 }
 .trip-preview-card > h3{
-    font-size:13px;
+    font-size:12px;
     font-weight:800;
     color:#6b7280;
     letter-spacing:1px;
-    margin:0 0 14px;
+    margin:0 0 10px;
 }
 .cover-preview{
-    height:180px;
+    height:140px;
     background:#e8e0c8;
-    border-radius:14px;
+    border-radius:12px;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -653,28 +656,29 @@ li.active a{
     overflow:hidden;
 }
 .trip-preview-card h2{
-    font-size:24px;
-    margin:18px 0 6px;
+    font-size:20px;
+    margin:12px 0 4px;
     color:#14282B;
+    line-height:1.2;
 }
 .trip-preview-card p{
     color:#6b7280;
     margin:0;
-    font-size:14px;
+    font-size:13px;
 }
 .preview-settings{
-    margin-top:14px;
+    margin-top:12px;
     display:flex;
-    gap:10px;
+    gap:8px;
     align-items:center;
 }
 .preview-badge{
     background:#e6f0ee;
     color:#0F5257;
-    padding:5px 11px;
+    padding:5px 10px;
     border-radius:20px;
     font-weight:700;
-    font-size:13px;
+    font-size:12px;
 }
 .budget-page-layout{
     display:flex;
@@ -1852,32 +1856,36 @@ li.active a{
     }
     .invite-page-layout{
         flex-direction:column;
-        gap:16px;
+        gap:14px;
     }
     .invite-content{
-        padding:18px;
+        padding:16px;
         width:100%;
+        gap:12px;
     }
     .invite-link{
         flex-direction:column;
         align-items:stretch;
-        gap:10px;
+        gap:8px;
+    }
+    .invite-link-card{
+        padding:10px;
     }
     .invite-url{
         width:100%;
     }
     .invite-url span{
-        font-size:14px;
+        font-size:13px;
     }
     .invite-link button{
         width:100%;
-        padding:13px;
+        padding:11px;
     }
     .invite-setting{
         flex-direction:row;
         align-items:center;
-        gap:12px;
-        padding:14px;
+        gap:10px;
+        padding:12px;
     }
     .form-buttons{
         flex-direction:row;
@@ -1885,10 +1893,10 @@ li.active a{
     .trip-preview-card{
         display:block;
         width:100%;
-        padding:18px;
+        padding:16px;
     }
     .cover-preview{
-        height:140px;
+        height:120px;
     }
     .budget-page-layout{
         flex-direction:column;

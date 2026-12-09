@@ -1715,7 +1715,7 @@ li.active a{
         margin-left:auto;
         gap:8px;
     }
-    .new-trip{
+    .page-create .new-trip{
         display:none;
     }
     .button3{
@@ -1744,6 +1744,78 @@ li.active a{
     }
     .trips-grid{
         grid-template-columns:repeat(2, 1fr);
+    }
+    .profile-layout{
+        display:flex;
+        flex-direction:column;
+        gap:16px;
+        margin-top:0;
+        width:100%;
+        max-width:100%;
+    }
+    .profile-left,
+    .profile-right{
+        display:flex;
+        flex-direction:column;
+        gap:16px;
+        width:100%;
+        max-width:100%;
+        flex:none;
+    }
+    .profile-card{
+        padding:20px;
+        width:100%;
+        max-width:100%;
+        flex:none;
+    }
+    .profile-top{
+        gap:14px;
+        width:100%;
+    }
+    .profile-avatar{
+        width:64px;
+        height:64px;
+        font-size:22px;
+    }
+    .profile-top h2{
+        font-size:22px;
+    }
+    .profile-stats{
+        margin-top:20px;
+        justify-content:space-between;
+        gap:8px;
+        width:100%;
+    }
+    .profile-stats strong{
+        font-size:22px;
+    }
+    .section-label{
+        font-size:13px;
+        font-weight:800;
+        letter-spacing:1px;
+        color:#6b7280;
+        margin:0;
+        padding:0 4px;
+        text-transform:uppercase;
+        width:100%;
+    }
+    .menu-card{
+        border-radius:20px;
+        width:100%;
+        max-width:100%;
+        flex:none;
+    }
+    .menu-row,
+    .toggle-row{
+        padding:16px;
+        font-size:15px;
+        gap:12px;
+        width:100%;
+    }
+    .menu-row span:last-child{
+        color:#6b7280;
+        font-size:14px;
+        margin-left:auto;
     }
 }
 @media (max-width: 700px){

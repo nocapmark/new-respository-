@@ -1,3 +1,4 @@
+
 const API = "https://tripboard-backend.onrender.com/api";
 function getToken() {
   return localStorage.getItem("tripboard_token");
@@ -120,7 +121,8 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 const isAuthPage = window.location.href.includes("signup.html") || window.location.href.includes("login.html");
-if (!getToken() && !isAuthPage && !window.location.href.includes("join.html")) {
+if (!getToken() && !isAuthPage) {
+  localStorage.setItem("tripboard_redirect_after_login", window.location.pathname.split("/").pop() + window.location.search);
   window.location.href = "signup.html";
 }
 const avatarBtn = document.getElementById("userAvatar");
@@ -154,10 +156,25 @@ if (notifBtn) {
     window.location.href = "Alert.html";
   });
 }
+function clearNewTripState() {
+  localStorage.removeItem("currentTripId");
+  sessionStorage.removeItem("tripDetails");
+  sessionStorage.removeItem("createdTrip");
+  sessionStorage.removeItem("tripCoverPhoto");
+  sessionStorage.removeItem("budgetDetails");
+}
+window.openTrip = function (id) {
+  localStorage.setItem("currentTripId", id);
+  window.location.href = "Create-trips.html?id=" + encodeURIComponent(id);
+};
+window.goNewTrip = function () {
+  clearNewTripState();
+  window.location.href = "Create-trips.html";
+};
 const newTripBtn = document.getElementById("newTripBtn");
 if (newTripBtn) {
   newTripBtn.addEventListener("click", function () {
-    localStorage.removeItem("currentTripId");
+    clearNewTripState();
     window.location.href = "Create-trips.html";
   });
 }
@@ -342,14 +359,6 @@ if (tripsGrid) {
     html += `<div class="trip-card trip-add" onclick="goNewTrip()"><b>+</b><span>Start a new trip</span></div>`;
     tripsGrid.innerHTML = html;
   }
-  window.openTrip = function (id) {
-    localStorage.setItem("currentTripId", id);
-    window.location.href = "Create-trips.html?id=" + encodeURIComponent(id);
-  };
-  window.goNewTrip = function () {
-    localStorage.removeItem("currentTripId");
-    window.location.href = "Create-trips.html";
-  };
   async function loadTrips() {
     let localList = [];
     try {
@@ -445,8 +454,22 @@ if (tripForm) {
   }
   async function loadExistingTrip() {
     const params = new URLSearchParams(window.location.search);
-    const id = params.get("id") || localStorage.getItem("currentTripId");
-    if (!id) return;
+    const id = params.get("id");
+    if (!id) {
+      editingTripId = null;
+      if (tripNameInput) tripNameInput.value = "";
+      if (destinationInput) destinationInput.value = "";
+      if (startDateInput) startDateInput.value = "";
+      if (endDateInput) endDateInput.value = "";
+      if (notesInput) notesInput.value = "";
+      if (coverPreview) coverPreview.style.backgroundImage = "";
+      if (coverPlaceholder) coverPlaceholder.style.display = "flex";
+      if (coverUploadText) coverUploadText.textContent = "Upload cover photo";
+      if (pageHead) pageHead.textContent = "Create a new trip";
+      if (submitTripBtn) submitTripBtn.textContent = "Continue";
+      updatePreview();
+      return;
+    }
     let found = null;
     try {
       const localList = scopedGetJson("tripboard_trips", []);
@@ -550,6 +573,7 @@ if (tripForm) {
       ownerEmail: tripData.ownerEmail,
       ownerName: tripData.ownerName
     }));
+    sessionStorage.setItem("createdTrip", JSON.stringify(tripData));
     if (editingTripId) {
       const oldTrips = scopedGetJson("tripboard_trips", []);
       const idx = oldTrips.findIndex(t => String(t.id) === String(editingTripId));
@@ -1161,6 +1185,7 @@ if (dashNameEl) {
   }
   const trips = scopedGetJson("tripboard_trips", []);
   const savedTrip = JSON.parse(sessionStorage.getItem("tripDetails") || "null");
+  const createdTripRaw = JSON.parse(sessionStorage.getItem("createdTrip") || "null");
   const todayOnly = new Date();
   todayOnly.setHours(0, 0, 0, 0);
   const sortedTrips = [...trips].sort((a, b) => {
@@ -1174,7 +1199,30 @@ if (dashNameEl) {
     const d = parseDateSafe(t.departureDate || t.startDate);
     return d && d >= todayOnly;
   });
-  const first = upcoming || sortedTrips[0] || (savedTrip ? { name: savedTrip.tripName, destination: savedTrip.destination, departureDate: savedTrip.startDate, returnDate: savedTrip.endDate, status: "Planning", ownerEmail: savedTrip.ownerEmail, ownerName: savedTrip.ownerName } : null);
+  let first = null;
+  if (createdTripRaw && (createdTripRaw.name || createdTripRaw.tripName)) {
+    first = {
+      name: createdTripRaw.name || createdTripRaw.tripName,
+      destination: createdTripRaw.destination || "",
+      departureDate: toDateInputValue(createdTripRaw.departureDate || createdTripRaw.startDate || ""),
+      returnDate: toDateInputValue(createdTripRaw.returnDate || createdTripRaw.endDate || ""),
+      status: createdTripRaw.status || "Planning",
+      ownerEmail: createdTripRaw.ownerEmail || "",
+      ownerName: createdTripRaw.ownerName || ""
+    };
+  } else if (savedTrip && savedTrip.tripName) {
+    first = {
+      name: savedTrip.tripName,
+      destination: savedTrip.destination || "",
+      departureDate: toDateInputValue(savedTrip.startDate || ""),
+      returnDate: toDateInputValue(savedTrip.endDate || ""),
+      status: "Planning",
+      ownerEmail: savedTrip.ownerEmail || "",
+      ownerName: savedTrip.ownerName || ""
+    };
+  } else {
+    first = upcoming || sortedTrips[0] || null;
+  }
   const featured = document.getElementById("featuredTrip");
   if (!first) {
     if (featured) {
@@ -1199,13 +1247,15 @@ if (dashNameEl) {
     if (membersEl) membersEl.innerHTML = '<span style="background:#0F5257">' + (localStorage.getItem("tripboard_initials") || "AM") + '</span>';
     const daysEl = document.getElementById("daysToGo");
     const daysLabel = document.getElementById("daysLabel");
-    if (daysEl && (first.departureDate || first.startDate)) {
-      const days = getDaysUntil(first.departureDate || first.startDate);
+    if (daysEl) {
+      const endVal = first.returnDate || first.endDate || "";
+      const startVal = first.departureDate || first.startDate || "";
+      let days = 0;
+      if (endVal) days = getDaysUntil(endVal);
+      if (days === 0 && startVal && endVal) days = getDaysToGo(startVal, endVal);
+      if (days === 0 && startVal) days = getDaysUntil(startVal);
       daysEl.textContent = days;
       if (daysLabel) daysLabel.textContent = "days to go";
-    } else {
-      if (daysEl) daysEl.textContent = "";
-      if (daysLabel) daysLabel.textContent = "";
     }
     const packingWrap = document.getElementById("packingWrap");
     if (packingWrap) packingWrap.style.display = "none";

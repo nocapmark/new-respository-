@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Invite Members | TripBoard</title>
-  <link rel="stylesheet" href="css\Tripboard.css">
+  <link rel="stylesheet" href="css/Tripboard.css">
   <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
 </head>
 <body class="page-invite">
@@ -13,13 +13,13 @@
       <h1 class="head">Tripboard</h1>
       <ol>
         <li>
-          <a href="../dashboard.html">
+          <a href="dashboard.html">
             <span><i class="fa-solid fa-house-chimney"></i></span>
             Home
           </a>
         </li>
         <li class="active">
-        <a href="trip.html">
+          <a href="trip.html">
             <span><i class="fa-solid fa-location-dot"></i></span>
             Trips
           </a>
@@ -31,12 +31,16 @@
           </a>
         </li>
         <li>
-          <a href="../Profile.html">
+          <a href="Profile.html">
             <span><i class="fa-solid fa-user"></i></span>
             Profile
           </a>
         </li>
       </ol>
+      <div class="sidenav-note">
+        <strong>Tripboard tracks costs only.</strong><br>
+        It does not book travel, flights, or hotels.
+      </div>
     </div>
 
     <div class="main">
@@ -47,6 +51,7 @@
           </form>
         </div>
         <div class="inner-section">
+          <button type="button" class="new-trip" id="newTripBtn">+ New trip</button>
           <button type="button" class="button2" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="notif-dot" id="notifDot"></span></button>
           <button class="button3" id="userAvatar">AM</button>
         </div>

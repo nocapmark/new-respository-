@@ -1,3 +1,4 @@
+
 *{
     margin:0;
     padding:0;
@@ -22,6 +23,16 @@ body{
 }
 .sidenav>.head{
     text-align:center;
+}
+.sidenav-note{
+    margin-top:auto;
+    background:#FFF8E7;
+    border:1px solid #F1EAD9;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:13px;
+    line-height:1.5;
+    color:#6B5D3A;
 }
 ol{
     display:flex;
@@ -432,7 +443,7 @@ li.active a{
     display:flex;
     flex-direction:column;
     flex:1;
-    padding:28px;
+    padding:28px 32px;
     background:#f8fafc;
     overflow-y:auto;
     width:100%;
@@ -445,7 +456,8 @@ li.active a{
 }
 .page-heading p{
     color:#6b7280;
-    margin:6px 0 20px;
+    margin:6px 0 22px;
+    font-size:15px;
 }
 .progress-section{
     display:flex;
@@ -455,6 +467,7 @@ li.active a{
 }
 .progress-item{
     flex:1;
+    min-width:0;
 }
 .progress-line{
     height:8px;
@@ -476,10 +489,12 @@ li.active a{
     color:#0F5257;
     font-weight:700;
 }
+/* === INVITE LINK — matched to screenshot === */
 .invite-page-layout{
     display:flex;
-    gap:20px;
+    gap:24px;
     width:100%;
+    max-width:1120px;
     min-width:0;
     align-items:flex-start;
 }
@@ -487,43 +502,44 @@ li.active a{
     flex:1.15;
     min-width:0;
     background:#fff;
-    padding:20px;
-    border-radius:18px;
+    padding:28px;
+    border-radius:20px;
     border:1px solid #eee;
     display:flex;
     flex-direction:column;
-    gap:14px;
+    gap:18px;
 }
 .invite-description{
     color:#5a6a6a;
-    font-size:15px;
+    font-size:16px;
     line-height:1.5;
     margin:0;
 }
 .invite-link-card{
-    background:#f1ead9;
-    border-radius:12px;
-    padding:8px 8px 8px 14px;
+    background:#F1EAD9;
+    border:1px solid #E9E0C8;
+    border-radius:16px;
+    padding:10px 10px 10px 18px;
     min-width:0;
     overflow:hidden;
 }
 .invite-link{
     display:flex;
     align-items:center;
-    gap:8px;
+    gap:10px;
     min-width:0;
     width:100%;
 }
 .invite-url{
     display:flex;
     align-items:center;
-    gap:8px;
+    gap:10px;
     flex:1;
     min-width:0;
 }
 .invite-url span{
-    font-weight:600;
-    font-size:14px;
+    font-weight:700;
+    font-size:16px;
     color:#14282B;
     overflow:hidden;
     text-overflow:ellipsis;
@@ -535,10 +551,10 @@ li.active a{
     background:#C2410C;
     color:#fff;
     border:none;
-    padding:9px 14px;
-    border-radius:10px;
+    padding:12px 20px;
+    border-radius:12px;
     font-weight:700;
-    font-size:14px;
+    font-size:15px;
     cursor:pointer;
     flex-shrink:0;
     white-space:nowrap;
@@ -548,11 +564,11 @@ li.active a{
     background:#fff;
     border:1.5px solid #0F5257;
     color:#0F5257;
-    padding:12px;
-    border-radius:12px;
+    padding:14px;
+    border-radius:14px;
     font-weight:700;
     cursor:pointer;
-    font-size:14px;
+    font-size:15px;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -562,10 +578,10 @@ li.active a{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:14px;
+    gap:16px;
     border:1px solid #eee;
-    border-radius:14px;
-    padding:13px 14px;
+    border-radius:16px;
+    padding:18px 20px;
     min-width:0;
 }
 .setting-text{
@@ -573,21 +589,20 @@ li.active a{
     min-width:0;
 }
 .setting-text h3{
-    font-size:15px;
+    font-size:16px;
     color:#14282B;
     margin:0;
 }
 .setting-text p{
-    margin:3px 0 0;
+    margin:4px 0 0;
     color:#7a7a7a;
-    font-size:13px;
-    line-height:1.4;
+    font-size:14px;
 }
 .toggle-switch{
     position:relative;
     display:inline-block;
-    width:46px;
-    height:26px;
+    width:54px;
+    height:30px;
     flex-shrink:0;
 }
 .toggle-switch input{
@@ -609,8 +624,8 @@ li.active a{
 .toggle-slider:before{
     position:absolute;
     content:"";
-    height:20px;
-    width:20px;
+    height:24px;
+    width:24px;
     left:3px;
     bottom:3px;
     background:#fff;
@@ -621,64 +636,75 @@ li.active a{
     background:#0F5257;
 }
 .toggle-switch input:checked + .toggle-slider:before{
-    transform:translateX(20px);
+    transform:translateX(24px);
 }
 .form-buttons{
     display:flex;
-    gap:10px;
-    margin-top:2px;
+    gap:12px;
+    margin-top:4px;
+}
+.form-buttons .back-btn,
+.form-buttons .next-btn{
+    padding:14px;
+    font-size:15px;
 }
 .trip-preview-card{
-    flex:0.85;
+    flex:0.9;
     min-width:0;
     background:#fff;
     border:1px solid #eee;
-    border-radius:18px;
-    padding:18px;
+    border-radius:20px;
+    padding:24px;
 }
 .trip-preview-card > h3{
-    font-size:12px;
+    font-size:13px;
     font-weight:800;
     color:#6b7280;
     letter-spacing:1px;
-    margin:0 0 10px;
+    margin:0 0 14px;
 }
 .cover-preview{
-    height:140px;
-    background:#e8e0c8;
-    border-radius:12px;
+    height:190px;
+    background:#E8E0C8;
+    border-radius:14px;
     display:flex;
     align-items:center;
     justify-content:center;
     color:#8a8a8a;
+    font-size:14px;
     background-size:cover;
     background-position:center;
     overflow:hidden;
 }
 .trip-preview-card h2{
-    font-size:20px;
-    margin:12px 0 4px;
+    font-size:26px;
+    margin:18px 0 6px;
     color:#14282B;
-    line-height:1.2;
+    line-height:1.15;
 }
 .trip-preview-card p{
     color:#6b7280;
     margin:0;
-    font-size:13px;
+    font-size:14px;
 }
 .preview-settings{
-    margin-top:12px;
+    margin-top:14px;
     display:flex;
-    gap:8px;
+    gap:10px;
     align-items:center;
+    flex-wrap:wrap;
+}
+.preview-settings span:first-child{
+    color:#4A5A5C;
+    font-size:14px;
 }
 .preview-badge{
     background:#e6f0ee;
     color:#0F5257;
-    padding:5px 10px;
+    padding:6px 12px;
     border-radius:20px;
     font-weight:700;
-    font-size:12px;
+    font-size:13px;
 }
 .budget-page-layout{
     display:flex;
@@ -1856,36 +1882,36 @@ li.active a{
     }
     .invite-page-layout{
         flex-direction:column;
-        gap:14px;
+        gap:16px;
     }
     .invite-content{
-        padding:16px;
+        padding:18px;
         width:100%;
-        gap:12px;
+        gap:16px;
     }
     .invite-link{
         flex-direction:column;
         align-items:stretch;
-        gap:8px;
+        gap:10px;
     }
     .invite-link-card{
-        padding:10px;
+        padding:12px;
     }
     .invite-url{
         width:100%;
     }
     .invite-url span{
-        font-size:13px;
+        font-size:14px;
     }
     .invite-link button{
         width:100%;
-        padding:11px;
+        padding:13px;
     }
     .invite-setting{
         flex-direction:row;
         align-items:center;
-        gap:10px;
-        padding:12px;
+        gap:12px;
+        padding:14px;
     }
     .form-buttons{
         flex-direction:row;
@@ -1893,10 +1919,10 @@ li.active a{
     .trip-preview-card{
         display:block;
         width:100%;
-        padding:16px;
+        padding:18px;
     }
     .cover-preview{
-        height:120px;
+        height:150px;
     }
     .budget-page-layout{
         flex-direction:column;
@@ -2074,4 +2100,25 @@ li.active a{
         width:100%;
         max-width:100%;
     }
+}
+.sidenav-note{
+    margin-top:auto;
+    background:#FFF8E7;
+    border:1px solid #F1EAD9;
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:13px;
+    line-height:1.5;
+    color:#6B5D3A;
+}
+.invite-url svg{
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+    color:#14282B;
+}
+.whatsapp-btn svg{
+    width:18px;
+    height:18px;
+    flex-shrink:0;
 }
